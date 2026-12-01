@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<title>AI 伺服器代工｜AI 產業與存股知識地圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.bar-row.comp .fill{background:var(--accent)}
+.bar-row.hl .fill{background:var(--go)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.vote{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.vote{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.vote{grid-template-columns:1fr}}
+.vote .card .n{font-family:var(--f-num);font-size:1.4rem;font-weight:600;color:var(--accent);line-height:1}
+.pm{display:grid;gap:4px;font-size:.86rem}
+.pm div{display:flex;gap:8px}
+.pm b{flex:none}
+.pm .p b{color:var(--go)} .pm .m b{color:var(--risk)}
+.jump{display:flex;align-items:flex-end;gap:18px;height:120px;padding-top:8px}
+.jump .col{display:grid;gap:6px;justify-items:center;align-content:end;height:100%;flex:1;max-width:120px}
+.jump .b{width:100%;border-radius:4px 4px 0 0;background:var(--navy)}
+.jump .col span{font-family:var(--f-num);font-size:.82rem}
+.jump .col small{font-size:.75rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">AI 產業與存股知識地圖</a><nav aria-label="網站導覽"><a href="index.html">首頁</a><a href="compare.html">跨主題對照</a><a href="tracker.html">追蹤清單</a><a href="tools.html">試算工具</a><a href="glossary.html">名詞辭典</a><a href="companies.html">公司索引</a><a href="study.html">學習區</a></nav></header>
+<header class="hero">
+  <div class="eyebrow">AI 產業鏈 · 第 3 個主題，共 6 個</div>
+  <h1>營收破兆，市場仍用<em>營造廠</em>的眼光定價</h1>
+  <p class="lede">從毛利率、客供料、資金壓力與議價權，拆解代工廠的獲利結構與市場定價邏輯。</p>
+  <div class="meta"><span>主題 <b>AI 伺服器代工</b></span><span>資料時點 <b class="num">2026/10/16</b></span></div>
+</header>
+<nav class="toc" aria-label="章節導覽"><div class="toc-scroll"><a href="#overview">總覽</a><a href="#roles">代工廠是誰</a><a href="#ai">AI 改變什麼</a><a href="#margin">毛利率真相</a><a href="#cash">資金壓力</a><a href="#power">議價權與本益比</a><a href="#noise">月減與337</a><a href="#platform">平台機會</a><a href="#accton">智邦專題</a><a href="#signals">結論與訊號</a><a href="#vote">只留一檔</a><a href="study.html#ems">學習題</a></div></nav>
+<section id="overview">
+  <div class="sec-head">
+    <div class="eyebrow">總覽 · 一條因果鏈</div>
+    <h2>主題總覽</h2>
+    <p>矛盾點：鴻海 9 月營收 1 兆 1,586 億，台股史上第一家單月破兆，隔天卻開高走低、盤中翻黑。本主題要回答：營收一直創新高，股價為什麼一直被賣？</p>
+  </div>
+  <p class="thesis">核心論點：EMS 廠的基本面沒有變差，AI 需求一直都在。市場只是用營造廠的眼光幫它定價：營收大、毛利小、要一直借錢擴廠、客戶又強勢。</p>
+  <div class="chain">
+    <a class="link" href="#ai"><span class="step">STEP 1</span><strong>從切菜變總舖師</strong><small>AI 讓代工從 L6 主機板升級到 L11 整櫃，一櫃 2 億台幣上下</small></a>
+    <a class="link" href="#margin"><span class="step">STEP 2</span><strong>帳單很大，工錢很薄</strong><small>GPU、HBM 是照原價轉手的高價食材，毛利率被稀釋</small></a>
+    <a class="link" href="#cash"><span class="step">STEP 3</span><strong>生意越好越缺錢</strong><small>先買料、後收款，廣達、緯創發 GDR，負債比與利息上升</small></a>
+    <a class="link" href="#power"><span class="step">STEP 4</span><strong>議價權不在手上</strong><small>客戶是 CSP 與輝達，市場只給 10 倍上下本益比</small></a>
+    <a class="link" href="#accton"><span class="step">STEP 5</span><strong>自己種菜才翻身</strong><small>做更多高價值零組件、拉高營業利益率，智邦是範例</small></a>
+  </div>
+  <div class="callout">
+    <strong>三組反差數字</strong>
+    <p>鴻海去年底收 230.5 元，10/12 收 244.5 元，今年只漲約 6%；同期加權指數漲了 70% 以上。廣達 6 月盤中衝到 438 元（27 年新高），7 月傳出發行 GDR 直接跌停，10 月中回到 320 元附近。雙十連假後，美國又因電源公司 Vicor 的專利訴訟，對鴻海、廣達、台達電等公司展開 337 調查。</p>
+  </div>
+  <div class="callout">
+    <strong>與 AI 資本支出主題的關係</strong>
+    <p>AI 資本支出主題提到組裝廠 2027 本益比只有 6–11 倍，「便宜是有原因的」。本主題就是那個原因的完整拆解。兩者一起讀，可以從產業鏈全貌深入到單一環節。<a href="capex.html">前往 AI 資本支出 →</a></p>
+  </div>
+</section>
+<section id="roles">
+  <div class="sec-head">
+    <div class="eyebrow">模組 1 · 基礎名詞</div>
+    <h2>代工廠是誰：OEM、ODM、EMS</h2>
+    <p>三種角色的界線現在有點模糊，所以大家常把他們混在一起叫「代工廠」或「組裝廠」。</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>類型</th><th>做什麼</th><th>代表</th></tr></thead>
+    <tbody>
+      <tr><td>OEM</td><td>照客戶的設計圖生產，設計、規格、品牌都是客戶的，工廠只負責生產</td><td>傳統代工模式</td></tr>
+      <tr><td>ODM</td><td>自己設計、自己製造，再貼上客戶的牌子銷售</td><td>廣達、緯創、仁寶（從筆電 ODM 起家，客戶是 HP、Dell、蘋果）</td></tr>
+      <tr><td>EMS</td><td>電子製造服務：買料、打件、組裝、測試、物流到售後維修，整條流程全包。強項是規模與供應鏈管理</td><td>鴻海（全球最典型的 EMS 廠）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="eyebrow">以前的「電子五哥」：廣達、仁寶、英業達、緯創、和碩，加上鴻海。過去做筆電和手機，旺季多做、淡季少做，看的是全世界今年賣了幾台電腦。</p>
+</section>
+<section id="ai">
+  <div class="sec-head">
+    <div class="eyebrow">模組 2 · 產業轉變</div>
+    <h2>AI 改變了什麼：從 L6 到 L11</h2>
+    <p>業界把伺服器組裝分成很多層級。AI 浪潮讓台灣代工廠從做零件板，變成交付整個機櫃。</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>層級</th><th>工作內容</th><th>辦桌比喻</th></tr></thead>
+    <tbody>
+      <tr><td>L6</td><td>把主機板做好</td><td>把菜切好</td></tr>
+      <tr><td>L10</td><td>組成一整台伺服器</td><td>把一道菜整個端上桌</td></tr>
+      <tr><td>L11</td><td>把多台伺服器、交換器、電源、液冷全部裝進機櫃，測好後直接送到資料中心</td><td>整桌酒席連桌椅、碗筷、上菜順序都排好，你就是總舖師</td></tr>
+    </tbody>
+  </table></div>
+  <div class="g3">
+    <div class="card"><span class="tag nv">單價暴增</span><div class="big">400 萬<small> 美元・一櫃 GB300</small></div><p>下一代 Vera Rubin 一櫃 650–700 萬美元，約 2 億台幣上下，營收大幅成長。</p></div>
+    <div class="card"><span class="tag nv">同一家公司兩個世界</span><div class="big">+125%<small> 廣達 Q3 營收年增</small></div><p>Q3 營收 1 兆 1,155 億；同季筆電出貨 960 萬台，年減 24%。</p></div>
+    <div class="card"><span class="tag nv">台灣受惠明顯</span><div class="big">22% → 69%<small> 出貨占比 → 營收占比</small></div><p>Gartner：今年上半年 AI 伺服器只占全球伺服器出貨 22%，營收卻占 69%。CSP 直接找 ODM 的出貨比重從 3 成拉到 4 成，營收占比 48% → 52%。</p></div>
+  </div>
+  <div class="card">
+    <span class="tag risk">另一邊：消費性電子變冷</span>
+    <p>記憶體大漲，終端產品跟著漲價，買氣被壓下來。仁寶第三季筆電出貨年減 3 成，英業達預估第四季筆電出貨再衰退高個位數。漲價會轉嫁，營收不一定會掉。對仁寶、和碩這種消費性電子比重還高的公司，AI 是加分項，筆電和手機仍拖累表現。</p>
+  </div>
+</section>
+<section id="margin">
+  <div class="sec-head">
+    <div class="eyebrow">模組 3 · 獲利解析</div>
+    <h2>毛利率真相：帳單很漂亮，師傅只賺工錢</h2>
+  </div>
+  <div class="chart" role="img" aria-label="各公司 2026 年第二季毛利率比較">
+    <h3>第二季毛利率（%）</h3>
+    <div class="bars">
+      <div class="bar-row hl"><div class="lab">智邦<small>交換器・加速卡</small></div><div class="track"><div class="fill" style="width:98.5%">19.7</div></div></div>
+      <div class="bar-row"><div class="lab">技嘉<small>季減 2.4 個百分點</small></div><div class="track"><div class="fill" style="width:48%">9.6</div></div></div>
+      <div class="bar-row comp"><div class="lab">緯穎<small>改客供料後</small></div><div class="track"><div class="fill" style="width:46.5%">9.3</div><span class="yoy" style="left:46.5%;color:var(--muted)">前一季 7.6</span></div></div>
+      <div class="bar-row"><div class="lab">鴻海<small>營益率 3.75%</small></div><div class="track"><div class="fill" style="width:30.6%">6.12</div></div></div>
+      <div class="bar-row"><div class="lab">緯創</div><div class="track"><div class="fill" style="width:28.3%">5.66</div></div></div>
+      <div class="bar-row"><div class="lab">廣達<small>去年同期約 7%</small></div><div class="track"><div class="fill" style="width:25.1%">5.02</div></div></div>
+    </div>
+    <p class="note">智邦營業利益率 15%，光營益率就是廣達毛利率的 3 倍。</p>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag amb">為什麼這麼薄</span>
+      <h3>高價食材照原價轉手</h3>
+      <p>AI 伺服器裡最貴的 GPU、HBM 記憶體，就像高級餐廳的龍蝦、帝王蟹、海膽，照原價轉給客人再加一點。師傅真正賺的是工錢和一點採購價差。</p>
+      <ul>
+        <li>高盛 9 月底把緯創 2026 營收預估上修 11%，淨利只上修 2%：整櫃比重變大，毛利率被稀釋。</li>
+        <li>緯創法說：即便單價提高，有信心「維持」一定的利潤率。關鍵字是維持，很難提升。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag go">但毛利率下滑 ≠ 賺比較少</span>
+      <h3>看金額，不只看比率</h3>
+      <ul>
+        <li>廣達毛利率 7% → 5%，第二季 EPS 卻有 7.43 元，去年同期 4.37 元，成長 70%。</li>
+        <li>鴻海第二季毛利率比去年少 0.21 個百分點，毛利金額卻年增 36%。</li>
+        <li>鴻海自己的目標：營業利益率守在 3% 以上。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <strong>讓數字變魔術的東西：客供料（Consignment）</strong>
+    <p>客戶自己買料交給代工廠，這筆錢不算營收也不算成本。緯穎 4 月起部分客戶的記憶體改成客戶自己買，第二季毛利率從 7.6% 拉到 9.3%；智邦 8 月起部分 DRAM、PCB 改成客供料；廣達、鴻海也有部分專案這樣做。就像客人自己帶海鮮請總舖師代煮：帳單變小、毛利率變好看，工錢其實差不多。反過來也一樣：Gartner 統計第二季通用伺服器營收年增 150%，一大部分是記憶體漲價轉嫁，營收膨脹了，但那不是代工廠多賺的錢。</p>
+  </div>
+  <p class="thesis">讀法：先看毛利金額和營業利益；營收與毛利率要搭配採購模式一起看，不然很容易被數字迷惑。</p>
+</section>
+<section id="cash">
+  <div class="sec-head">
+    <div class="eyebrow">模組 4 · 資金面</div>
+    <h2>生意越好，口袋越緊</h2>
+    <p>代工廠先向供應商買料備料、組裝測試，等客戶驗收完才收到錢。出貨越多，存貨和應收帳款越堆越高。</p>
+  </div>
+  <p class="analogy">在竹科開便當店，台積電一天訂一萬個便當。米、菜、超大冰箱都要先付錢，大廠可能月結 90 天。生意越好，越要跟銀行借錢。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>公司</th><th>籌資動作</th><th>市場反應與背景</th></tr></thead>
+    <tbody>
+      <tr><td>廣達</td><td>7 月底發行 GDR，募約 22 億美元，台灣 20 年來最大股票發行案；新股 2.45 億股，折價 7.25%</td><td>消息當天跌停。第一季負債比已達 87.45%，利息支出一年翻倍</td></tr>
+      <tr><td>緯創</td><td>9 月完成 GDR 定價，募 14.72 億美元（約 466 億台幣），主要拿去買料</td><td>定價後股價跌 5.33%</td></tr>
+      <tr><td>緯穎</td><td>通過 150 億可轉債，加上 15 億美元聯貸</td><td>同時擴產</td></tr>
+    </tbody>
+  </table></div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag nv">今年資本支出（台幣）</span>
+      <ul><li>廣達上修到 400 億</li><li>緯創 600 億</li><li>緯穎超過 400 億</li><li>鴻海上半年就花了 809 億</li></ul>
+    </div>
+    <div class="card">
+      <span class="tag risk">三件事吃掉獲利成長</span>
+      <ul><li><b>增資</b>會稀釋股本（EPS 分母變大）</li><li><b>借錢</b>會增加利息</li><li><b>擴產</b>會增加折舊</li></ul>
+      <p>因此營收再漂亮，也要先打折扣來看。</p>
+    </div>
+  </div>
+  <div class="callout"><strong>思考題：擴張的勇氣，還是補血的信號？</strong><p>一方說發 GDR 擴產代表訂單接不完，是勇氣不是缺錢；另一方說負債比已高、還要不斷募資買料，是在補血。這題沒有標準答案，請各自尋找證據。</p></div>
+</section>
+<section id="power">
+  <div class="sec-head">
+    <div class="eyebrow">模組 5 · 最根本的原因</div>
+    <h2>議價權在誰手上，本益比就給誰</h2>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag risk">兩邊的客戶議價力都強</span>
+      <p>客戶一邊是 Google、Amazon、微軟、Meta 等 CSP，一邊是輝達。</p>
+      <ul>
+        <li>摩根大通去年 11 月報告：從 Vera Rubin 起，輝達可能先把運算硬體、散熱、介面在 L10 組好，自己賣給雲端客戶，並直接向三大 ODM 下單。</li>
+        <li>代工廠角色可能從系統設計者，變成整合與安裝服務商。輝達官方未證實。</li>
+        <li>技嘉葉董事長說，輝達告訴他這只限四大 CSP；小型雲端一次只買幾櫃、需要大量工程資源，仍要靠伺服器廠。技嘉約八成 AI 營收來自 Neocloud 與二、三線雲端業者。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag go">另一面：低毛利不等於差生意</span>
+      <p>低毛利不代表爛生意。緯創總經理說 AI 伺服器是寡占、供不應求的市場，能做到 L10、L11 整櫃的就那幾家，議價力其實比以前好一點。</p>
+      <p><b>杜邦分析：</b>ROE ＝ 淨利率 × 資產週轉率 × 財務槓桿。粗估今年 ROE：廣達 41%、技嘉 35%、緯創 32%，比很多高毛利公司還高，因為東西轉得很快。</p>
+      <p>但其中一部分是借錢撐起來的。需求一踩煞車、存貨卡住，利息還是要照付，所以市場寧願只給 10 倍上下的本益比。</p>
+    </div>
+  </div>
+  <div class="chart" role="img" aria-label="AI 伺服器供應鏈今年本益比比較">
+    <h3>今年本益比（倍）：組裝廠 vs 零組件</h3>
+    <div class="legend"><span><i style="background:var(--navy)"></i>組裝廠</span><span><i style="background:var(--accent)"></i>零組件</span></div>
+    <div class="bars">
+      <div class="bar-row"><div class="lab">緯創</div><div class="track"><div class="fill" style="width:16.9%">9.3</div></div></div>
+      <div class="bar-row"><div class="lab">技嘉</div><div class="track"><div class="fill" style="width:20%">11</div></div></div>
+      <div class="bar-row"><div class="lab">廣達</div><div class="track"><div class="fill" style="width:22%">12+</div></div></div>
+      <div class="bar-row"><div class="lab">鴻海</div><div class="track"><div class="fill" style="width:25.5%">13–14</div></div></div>
+      <div class="bar-row comp"><div class="lab">金像電<small>PCB</small></div><div class="track"><div class="fill" style="width:54.5%">30</div></div></div>
+      <div class="bar-row comp"><div class="lab">奇鋐<small>散熱</small></div><div class="track"><div class="fill" style="width:60%">33</div></div></div>
+      <div class="bar-row comp"><div class="lab">台達電<small>電源</small></div><div class="track"><div class="fill" style="width:72.7%">≈40</div></div></div>
+      <div class="bar-row comp"><div class="lab">台光電<small>銅箔基板</small></div><div class="track"><div class="fill" style="width:100%">≈55</div></div></div>
+    </div>
+    <p class="note">就像蓋大樓：營造廠接的是百億大案，市場願意付高價的卻是裡面的電梯、建材這些高毛利的設計。</p>
+  </div>
+  <p class="thesis">EMS 廠怎麼了？最核心的答案：基本面沒有變差，只是市場一直用營造廠的眼光幫它定價。</p>
+</section>
+<section id="noise">
+  <div class="sec-head">
+    <div class="eyebrow">模組 6 · 雜訊與風險事件</div>
+    <h2>9 月營收月減與 337 調查，先別解讀成泡沫</h2>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag amb">9 月營收月減：平台交接</span>
+      <ul>
+        <li>廣達月減 23%、緯創月減 17%。廣達說是客戶專案出貨時程；緯創說 AI 產品單價高，出貨時間一差，月營收就跳很大。</li>
+        <li>法人調查：Amazon、Meta、Google 對 GB300 拉貨放慢，大家在等 Vera Rubin。BBU 廠順達 9 月月減 53% 也是同樣原因。</li>
+        <li>廣達 Vera Rubin：第三季底試產、第四季小量、明年第一季放量。緯創：第三季小量出貨、第四季逐步拉升。</li>
+        <li>結論：看季會比月準，但每月營收跳動仍會直接帶動股價波動。</li>
+      </ul>
+      <p class="analogy">台鐵換新車廂，新車還在試跑、舊車慢慢退役，這段時間載客量忽高忽低。</p>
+    </div>
+    <div class="card">
+      <span class="tag risk">337 調查：被檢舉，罰單還沒開</span>
+      <ul>
+        <li>美國電源公司 Vicor 9/9 提出專利侵權，美國國際貿易委員會（ITC）10/9 立案。</li>
+        <li>被告 20 家，包括鴻海旗下富士康工業互聯網、鴻佰，廣達旗下雲達，台達電，中國立訊。</li>
+        <li>爭的是 AI 伺服器的「垂直供電」：AI 晶片要吃上千安培電流，從板子正下方直接往上送電，路徑最短、耗損最少。就像從樓下直接拉水管上來，不用沿牆繞一圈。</li>
+        <li>一般要 12–16 個月；最壞是發出有限排除令，禁止侵權商品進口美國。過程中可抗辯、改設計、談授權或和解。Vicor 以前也提過類似案件。</li>
+        <li>鴻海、廣達、台達電都表示目前營運與出貨不受影響。後續追蹤 ITC 的時程與可轉圜方式。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="platform">
+  <div class="sec-head">
+    <div class="eyebrow">模組 7 · 機會在哪裡</div>
+    <h2>依平台分組看代工廠</h2>
+    <p>按客戶平台分組，而不是一家一家比營收。</p>
+  </div>
+  <div class="card">
+    <span class="tag nv">平台一 · NVIDIA（Vera Rubin 明年 Q1 放量）</span>
+    <div class="tbl" style="border:0"><table>
+      <thead><tr><th>公司</th><th>9 月 GB200/GB300 出貨</th><th>明年輝達機櫃市佔（券商預估）</th><th>亮點</th></tr></thead>
+      <tbody>
+        <tr><td>鴻海</td><td class="num">≈2,700 櫃</td><td class="num">37% → 43%</td><td>三家合計近一半是鴻海；高盛認為新機種交貨可能比同業早 2–3 個月。傳出獨家供應輝達 Groq 3 LPX 推論機櫃運算托盤並為整櫃主要供應商。董事長劉揚偉說今年 CPO 交換器出貨達萬台，世界第一。大者恆大。</td></tr>
+        <tr><td>廣達</td><td class="num">1,550–1,600 櫃</td><td class="num">維持 26%</td><td>位置守得穩，關鍵看 Vera Rubin 明年第一季能否順利放量。</td></tr>
+        <tr><td>緯創</td><td class="num">1,250–1,300 櫃</td><td class="num">23% → 24%</td><td>穩穩往上走。</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>要特別注意的數字：</b>券商首次預估明年 NVL72 機櫃出貨 9 萬 400 櫃，年增只有約 10%。但 Vera Rubin 一櫃從 400 萬變 650–700 萬美元，明年代工廠營收成長靠的是單價，不是櫃數。</p>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag amb">和碩：接到新平台專案</span>
+      <p>接到輝達 GB300 的 T1 專案，首批出貨。</p>
+      <div class="jump" role="img" aria-label="和碩 8 月營收 883 億、9 月 2147 億">
+        <div class="col"><div class="b" style="height:41%"></div><span>883 億</span><small>8 月</small></div>
+        <div class="col"><div class="b" style="height:100%;background:var(--accent)"></div><span>2,147 億</span><small>9 月・新高</small></div>
+      </div>
+      <p>10/12 股價漲停到 98.6 元。但高盛 9 月底才給「賣出」評等、目標價 76.9 元。你相信外資報告，還是眼前的營收？</p>
+    </div>
+    <div class="card">
+      <span class="tag nv">平台二 · ASIC（自研晶片）</span>
+      <ul>
+        <li>法人預估明年 Google TPU 出貨 910 萬顆（+126%）、Amazon Trainium 306 萬顆（+26%）。ASIC 出貨量明年將超過 GPU，輝達 AI 晶片市佔可能掉到五成以下。</li>
+        <li><b>Google TPU：</b>主要組裝廠是英業達與加拿大天弘；鴻海有機會加入 L10，仁寶可能進入機櫃組裝。</li>
+        <li><b>Amazon Trainium：</b>緯穎的 Trainium 3 已在 6 月量產，第四季出水冷版，單價是氣冷的 3–4 倍以上；9 月營收 1,726 億創新高。</li>
+        <li><b>仁寶轉型：</b>伺服器今年約占營收一成，明年有機會到 3–4 成；桃園大溪 AI 伺服器製造中心第四季開始貢獻。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <span class="tag go">平台三 · 常被忽略的通用伺服器</span>
+    <p>代理式 AI 要幫你訂機票、查資料、比價再回報，一連串工作需要調度，主要靠 CPU。法人預估通用伺服器今明兩年出貨成長 15–18%。受惠者：緯穎、英業達（9 月營收 986 億，年增 63%，但記憶體缺料仍卡出貨）、神達（9 月營收 189 億，年增 88.6%，前 9 月已超過去年全年）。</p>
+    <p class="analogy">廚師再厲害，餐廳外場還是要有人帶位、點餐、出菜。</p>
+  </div>
+</section>
+<section id="accton">
+  <div class="sec-head">
+    <div class="eyebrow">模組 8 · 專題</div>
+    <h2>智邦 2345：最有機會改寫「代工只賺工錢」的公司</h2>
+  </div>
+  <div class="g3">
+    <div class="card"><span class="tag nv">悄悄換主角</span><div class="big">57% → 62%</div><p>2024 年交換器占營收 57%；2025 年幫 Amazon 做的 AI 加速卡產品線衝到 62%。交換器在 AI 資料中心就像高速公路交流道，把 GPU 間的資料送到對的地方。</p></div>
+    <div class="card"><span class="tag nv">營收規模</span><div class="big">2,483 億<small> 2025 全年・翻倍</small></div><p>今年前 9 個月 2,864 億，已超過去年一整年。</p></div>
+    <div class="card"><span class="tag go">賺錢的樣子</span><div class="big">19.7%<small> Q2 毛利率</small></div><p>營業利益率 15%。差別在於交換器和加速卡從設計到製造都深度參與，賺的是自己的手藝，不是代買龍蝦、帝王蟹。</p></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag amb">下一步：機櫃</span>
+      <ul>
+        <li>智邦法說：機櫃級整合研發今年初到位，第二季具量產能力，第三季可到客戶現場支援；法人預期明年明顯成長。</li>
+        <li>日系券商：智邦做 L11 機櫃，除了記憶體、電源、滑軌，大部分價值都能自己供應，毛利率不太會像組裝廠那樣被稀釋。</li>
+        <li>鴻海也在做同一件事：鴻海科技日展示從上游半導體到下游組裝都能包辦。</li>
+      </ul>
+      <p class="analogy">以前只賣門窗的建材商，現在整間房子一起交屋，而門窗、管線大部分是自己工廠做的。</p>
+    </div>
+    <div class="card">
+      <span class="tag risk">怪現象：營收卡在 400 億</span>
+      <p>6–9 月連續四個月月營收卡在 400 億上下。翻存貨：第一季約 500 億，第二季衝到 770 億，最大一塊是原物料。為了搶料，智邦還幫客戶先墊錢向代理商買高價零組件。</p>
+      <p>8 月起部分 DRAM、PCB 改成客供料：營收看起來變小，但不用背那麼重的庫存，毛利率反而好看。</p>
+      <p><b>兩種做法的對比：</b>組裝廠靠發 GDR、借錢扛料錢；智邦選擇讓客戶自己出料錢，資金壓力較輕。</p>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag nv">市場已經先付錢</span>
+      <p>以 10 月中股價與法人平均預估，智邦今年本益比約 25 倍、明年 17 倍，比組裝廠 10 倍上下貴不少。等於市場已經先替「不只賺工錢」付了一點錢。</p>
+    </div>
+    <div class="card">
+      <span class="tag go">智邦追蹤清單</span>
+      <ul>
+        <li>明年機櫃有沒有真的放量</li>
+        <li>營收長大時，毛利率至少守在兩位數，最好不離兩成太遠</li>
+        <li>存貨有沒有降下來</li>
+        <li>客戶集中度：Amazon 去年占營收 52%</li>
+        <li>加分題：1.6T 交換器、光交換 OCS、CPO</li>
+      </ul>
+    </div>
+  </div>
+  <p class="thesis">看智邦不要只看營收跳多少，要看它每多做一個機櫃，口袋留下來的錢有沒有比別的 EMS 廠多。</p>
+</section>
+<section id="signals">
+  <div class="sec-head">
+    <div class="eyebrow">模組 9 · 結論與追蹤</div>
+    <h2>本益比要往上調，需要的不是再一個月營收新高</h2>
+    <p>而是營業利益率真的往上走，或是自己做更多高價值零組件，例如鴻海推 CPO 交換器、智邦把交換器與加速卡整合進機櫃。</p>
+  </div>
+  <div class="g4">
+    <div class="card"><span class="tag nv">訊號 1</span><h3>Vera Rubin 放量</h3><p>明年第一季能否如預期放量。</p></div>
+    <div class="card"><span class="tag nv">訊號 2</span><h3>營業利益率</h3><p>第三季財報的營業利益率能不能守住。</p></div>
+    <div class="card"><span class="tag nv">訊號 3</span><h3>現金流與負債比</h3><p>有沒有改善。</p></div>
+    <div class="card"><span class="tag nv">訊號 4</span><h3>新的增資或可轉債</h3><p>會不會再出現？總不能一直靠增資補血。</p></div>
+  </div>
+  <blockquote>AI 這場宴席，菜越來越貴、桌數越來越多，總舖師越來越忙，帳單一年比一年驚人。最後誰賺最多，要看誰握著食譜、誰能自己種菜，誰只是幫忙端盤子。<cite>結語：代工廠這幾年在做的，就是從端盤子慢慢變成也會種菜的總舖師。這條路走得通，本益比自然會跟上來。</cite></blockquote>
+</section>
+<section id="vote">
+  <div class="sec-head">
+    <div class="eyebrow">模組 10 · 互動題</div>
+    <h2>代工族群只能留一檔，你選誰？</h2>
+    <p>下面整理正反理由。答案沒有標準，重點是寫出你的邏輯。</p>
+  </div>
+  <div class="vote">
+    <div class="card"><span class="n">1</span><h3>鴻海</h3><div class="pm"><div class="p"><b>＋</b>本益比 13 倍左右；CPO 交換器、推論機櫃；明年輝達機櫃市佔估升至 43%；鴻海科技日</div><div class="m"><b>－</b>毛利率仍薄；337 調查被告之一；今年股價只漲約 6%</div></div></div>
+    <div class="card"><span class="n">2</span><h3>和碩</h3><div class="pm"><div class="p"><b>＋</b>9 月營收一個月翻一倍多，接到 GB300 T1 專案</div><div class="m"><b>－</b>高盛給賣出評等；消費性電子比重仍高</div></div></div>
+    <div class="card"><span class="n">3</span><h3>智邦</h3><div class="pm"><div class="p"><b>＋</b>毛利率接近兩成，自供大部分機櫃價值，用客供料降低庫存</div><div class="m"><b>－</b>本益比已 25 倍；Amazon 占營收 52%；存貨偏高</div></div></div>
+    <div class="card"><span class="n">4</span><h3>代工都不要</h3><div class="pm"><div class="p"><b>＋</b>直接買散熱、PCB、電源等零組件，議價權與毛利較高</div><div class="m"><b>－</b>本益比 30–55 倍，預期已經很滿</div></div></div>
+  </div>
+</section>
+<div class="next-steps">
+  <a href="study.html#ems"><small>檢查自己學會了沒</small><strong>本主題學習題</strong></a>
+  <a href="glossary.html#ems"><small>看不懂的詞都在這裡</small><strong>本主題名詞辭典</strong></a>
+  <a href="companies.html#ems"><small>查本主題提到的標的</small><strong>本主題公司索引</strong></a>
+</div>
+<div class="pager"><a href="capex.html">← AI 資本支出</a><a href="power.html">AI 電源供應鏈 →</a></div>
+<footer>
+  <p>內容為各主題標示日期當下的產業觀察整理，數據未另行查證，日後可能已有變動；提及之公司與商品不構成任何投資建議，請自行查證並判斷。</p>
+</footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

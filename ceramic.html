@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<title>陶瓷核心｜AI 產業與存股知識地圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.mini{display:grid;gap:8px}
+.mini .r{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px;align-items:center;font-size:.85rem}
+.mini .t{height:24px;background:var(--bg);border-radius:3px}
+.mini .f{height:100%;border-radius:3px;display:flex;align-items:center;padding:0 8px;font-family:var(--f-num);font-size:.8rem;font-weight:600;color:var(--surface);white-space:nowrap;min-width:fit-content}
+.mini .f.out{background:transparent!important;color:var(--muted);padding-left:6px}
+.c-gl{background:var(--navy)} .c-aln{background:var(--accent)} .c-org{background:var(--muted)}
+.fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.fit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.fit{grid-template-columns:1fr}}
+.fit h3{font-size:1rem}
+.fit .hint{font-size:.78rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.checklist{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media (max-width:720px){.checklist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ck{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:4px;justify-items:start}
+.ck .mark{font-family:var(--f-num);font-size:1.3rem;font-weight:600;line-height:1}
+.ck.ok .mark{color:var(--go)} .ck.no .mark{color:var(--risk)} .ck.q .mark{color:var(--accent)}
+.ck span{font-size:.85rem}
+.ck.ok{border-color:var(--go)} .ck.no{border-color:var(--risk)}
+.chainx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+.chainx span{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.chainx i{font-style:normal;color:var(--muted)}
+.lamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:720px){.lamps{grid-template-columns:1fr}}
+.lamp{display:flex;gap:10px;align-items:center}
+.lamp .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted);flex:none}
+.lamp .dot.half{background:linear-gradient(90deg,var(--accent) 50%,transparent 50%);border-color:var(--accent)}
+.lamp b{font-size:.8rem;color:var(--muted);font-weight:500}
+.rank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.rank > div{padding:14px 16px;border-right:1px solid var(--line);display:grid;gap:4px}
+.rank > div:last-child{border-right:0}
+.rank .pos{font-family:var(--f-num);font-size:.75rem;color:var(--accent)}
+@media (max-width:720px){.rank{grid-template-columns:1fr}.rank > div{border-right:0;border-bottom:1px solid var(--line)}.rank > div:last-child{border-bottom:0}}
+.compare td:first-child{white-space:normal}
+.code{font-family:var(--f-num);font-size:.8rem;color:var(--muted);margin-left:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">AI 產業與存股知識地圖</a><nav aria-label="網站導覽"><a href="index.html">首頁</a><a href="compare.html">跨主題對照</a><a href="tracker.html">追蹤清單</a><a href="tools.html">試算工具</a><a href="glossary.html">名詞辭典</a><a href="companies.html">公司索引</a><a href="study.html">學習區</a></nav></header>
+<header class="hero">
+  <div class="eyebrow">技術題材 · 第 6 個主題，共 6 個</div>
+  <h1>玻璃還在排隊，<em>陶瓷已經在敲門</em></h1>
+  <p class="lede">從載板廠簡報、專利與材料學文獻，檢視陶瓷核心的優勢、尚未解決的問題與追蹤燈號。</p>
+  <div class="meta"><span>主題 <b>陶瓷核心</b></span><span>資料時點 <b class="num">2026/10/30</b></span></div>
+</header>
+<nav class="toc" aria-label="章節導覽"><div class="toc-scroll"><a href="#overview">總覽</a><a href="#terms">材料名詞</a><a href="#fitness">體適能表</a><a href="#logic">景碩的推理</a><a href="#ceramic">陶瓷核心與專利</a><a href="#reliability">可靠度與虎克定律</a><a href="#book">材料學原文書</a><a href="#drill">陶瓷打孔多難</a><a href="#stocks">台股三家</a><a href="#lamps">結論與燈號</a><a href="study.html#ceramic">學習題</a></div></nav>
+<section id="overview">
+  <div class="sec-head">
+    <div class="eyebrow">總覽 · 一條因果鏈</div>
+    <h2>主題總覽</h2>
+    <p>起點是台灣電路板產業國際展覽會（TPCA）論壇上，載板廠景碩的一份簡報。本主題以其中關鍵頁面為主，搭配 Springer 的材料學原文書和一篇陶瓷雷射打孔論文，用白話拆解先進封裝材料的競爭。</p>
+  </div>
+  <p class="thesis">核心論點：玻璃還沒開始大量生產，已經有人在準備下一條路。但陶瓷這個學生也還在考試，分層、打孔速度、成本一題一題都還沒交卷。燈號沒亮之前，先當研究題目。</p>
+  <h3>景碩簡報上的「玻璃致命問題清單」</h3>
+  <div class="checklist" role="list">
+    <div class="ck ok" role="listitem"><span class="mark">✓</span><span>打孔</span></div>
+    <div class="ck ok" role="listitem"><span class="mark">✓</span><span>金屬化</span></div>
+    <div class="ck no" role="listitem"><span class="mark">✗</span><span>脆</span></div>
+    <div class="ck no" role="listitem"><span class="mark">✗</span><span>能否大量生產</span></div>
+    <div class="ck q" role="listitem"><span class="mark">?</span><span>成本</span></div>
+  </div>
+  <div class="chain">
+    <a class="link" href="#fitness"><span class="step">STEP 1</span><strong>四位選手體適能</strong><small>有機、氮化鋁陶瓷、玻璃、矽，比挺度、強度、韌性、導熱</small></a>
+    <a class="link" href="#logic"><span class="step">STEP 2</span><strong>玻璃最怕摔</strong><small>破裂韌性全場最低，表面太光滑銅抓不住</small></a>
+    <a class="link" href="#ceramic"><span class="step">STEP 3</span><strong>景碩端出陶瓷</strong><small>陶瓷核心＋TCV 陶瓷通孔，9/15 獲美國專利「抗翹曲強化載板」</small></a>
+    <a class="link" href="#drill"><span class="step">STEP 4</span><strong>陶瓷也還在考試</strong><small>部分樣品仍分層，雷射打孔速度與成本未過關</small></a>
+    <a class="link" href="#lamps"><span class="step">STEP 5</span><strong>盯三盞燈</strong><small>景碩客戶認證、中釉送樣、雷科追加訂單</small></a>
+  </div>
+</section>
+<section id="terms">
+  <div class="sec-head">
+    <div class="eyebrow">模組 1 · 看簡報前的基礎</div>
+    <h2>五個材料名詞，五個生活比喻</h2>
+    <p>先把專有名詞講白話，後面整張體適能表就看得懂。</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>名詞</th><th>白話意思</th><th>生活比喻</th></tr></thead>
+    <tbody>
+      <tr><td>熱膨脹係數 CTE</td><td>東西受熱會長大多少。兩種材料黏在一起、長大程度不同，就會互相拉扯，叫做熱應力</td><td>燙印圖案的 T 恤丟進烘衣機，布收縮得多、圖案收得少，圖案就一條條裂開</td></tr>
+      <tr><td>楊氏模數</td><td>材料有多「挺」：同樣的力壓下去凹多少。越高越不容易翹</td><td>彈簧床凹很多，老一輩愛睡的硬板床幾乎不凹</td></tr>
+      <tr><td>抗彎強度</td><td>把材料折到斷之前能扛多大的力</td><td>粉筆從兩端壓怎麼都壓不壞，輕輕一折就斷：脆的東西耐壓不耐拉</td></tr>
+      <tr><td>破裂韌性</td><td>材料已經有小裂縫時，裂縫會不會一路裂下去</td><td>零食包裝袋的撕口，有了缺口一撕就到底</td></tr>
+      <tr><td>導熱</td><td>熱跑得快不快</td><td>鐵湯匙放進熱湯，握把一下就燙手；木湯匙比較不會</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section id="fitness">
+  <div class="sec-head">
+    <div class="eyebrow">模組 2 · 整場最重要的一頁</div>
+    <h2>What We Have Seen in Material Selection：四位選手的體適能檢測</h2>
+    <p>景碩把四種核心材料放在一起比：有機核心板、氮化鋁（AlN）陶瓷、玻璃、矽。以下為當時整理的數值，未提及的格子以「—」表示。</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>項目</th><th>有機</th><th>氮化鋁陶瓷</th><th>玻璃</th><th>矽</th><th>怎麼解讀</th></tr></thead>
+    <tbody>
+      <tr><td>破裂韌性</td><td>—</td><td>約玻璃的 3–4 倍</td><td class="num">0.7–0.9</td><td>—</td><td>玻璃全場最低，有裂縫就容易一路裂</td></tr>
+      <tr><td>楊氏模數</td><td class="num">32</td><td class="num">300–320</td><td class="num">60–75</td><td>—</td><td>氮化鋁是玻璃的 4–5 倍，最挺</td></tr>
+      <tr><td>抗彎強度</td><td>—</td><td class="num">300–400</td><td class="num">50–100</td><td>—</td><td>氮化鋁遠高於玻璃</td></tr>
+      <tr><td>CTE</td><td>—</td><td class="num">4–4.5</td><td class="num">3.2–8.5（看配方）</td><td class="num">2.6–3.2</td><td>氮化鋁最貼近矽</td></tr>
+      <tr><td>導熱</td><td>—</td><td class="num">170–230</td><td class="num">≈1</td><td>—</td><td>差 100 倍以上，景碩註記 Thermal Uniformity：熱跑得快，整片溫度平均就不易翹曲</td></tr>
+      <tr><td>介電常數 Dk</td><td class="num">4.2</td><td class="num">8.5–9</td><td class="num">4–6</td><td>—</td><td>氮化鋁較高，訊號的路比較「黏」</td></tr>
+      <tr><td>介電損耗 Df</td><td>—</td><td class="num">&lt;0.001</td><td>—</td><td>—</td><td>幾乎不漏油，彌補了 Dk 的劣勢</td></tr>
+    </tbody>
+  </table></div>
+  <div class="legend"><span><i class="c-org"></i>有機</span><span><i class="c-gl"></i>玻璃</span><span><i class="c-aln"></i>氮化鋁陶瓷</span><span>長條取區間中點、按比例繪製</span></div>
+  <div class="fit">
+    <div class="card"><h3>楊氏模數（挺度）</h3><span class="hint">越高越不易翹</span>
+      <div class="mini" role="img" aria-label="楊氏模數：有機 32、玻璃 60 到 75、氮化鋁 300 到 320">
+        <div class="r"><span>有機</span><div class="t"><div class="f c-org" style="width:10%">32</div></div></div>
+        <div class="r"><span>玻璃</span><div class="t"><div class="f c-gl" style="width:21%">60–75</div></div></div>
+        <div class="r"><span>氮化鋁</span><div class="t"><div class="f c-aln" style="width:97%">300–320</div></div></div>
+      </div></div>
+    <div class="card"><h3>抗彎強度</h3><span class="hint">越高越不易斷</span>
+      <div class="mini" role="img" aria-label="抗彎強度：玻璃 50 到 100、氮化鋁 300 到 400">
+        <div class="r"><span>玻璃</span><div class="t"><div class="f c-gl" style="width:18.8%">50–100</div></div></div>
+        <div class="r"><span>氮化鋁</span><div class="t"><div class="f c-aln" style="width:87.5%">300–400</div></div></div>
+      </div></div>
+    <div class="card"><h3>導熱</h3><span class="hint">越高溫度越均勻</span>
+      <div class="mini" role="img" aria-label="導熱：玻璃約 1、氮化鋁 170 到 230">
+        <div class="r"><span>玻璃</span><div class="t"><div class="f c-gl out" style="width:.5%">≈1</div></div></div>
+        <div class="r"><span>氮化鋁</span><div class="t"><div class="f c-aln" style="width:87%">170–230</div></div></div>
+      </div></div>
+    <div class="card"><h3>破裂韌性</h3><span class="hint">越高裂縫越不易擴大</span>
+      <div class="mini" role="img" aria-label="破裂韌性：玻璃 0.7 到 0.9，氮化鋁約為其 3 到 4 倍">
+        <div class="r"><span>玻璃</span><div class="t"><div class="f c-gl" style="width:25%">0.7–0.9</div></div></div>
+        <div class="r"><span>氮化鋁</span><div class="t"><div class="f c-aln" style="width:87.5%">約 3–4 倍</div></div></div>
+      </div></div>
+    <div class="card"><h3>介電常數 Dk</h3><span class="hint">越低訊號越順</span>
+      <div class="mini" role="img" aria-label="介電常數：有機 4.2、玻璃 4 到 6、氮化鋁 8.5 到 9">
+        <div class="r"><span>有機</span><div class="t"><div class="f c-org" style="width:46.7%">4.2</div></div></div>
+        <div class="r"><span>玻璃</span><div class="t"><div class="f c-gl" style="width:55.6%">4–6</div></div></div>
+        <div class="r"><span>氮化鋁</span><div class="t"><div class="f c-aln" style="width:97%">8.5–9</div></div></div>
+      </div></div>
+    <div class="card"><span class="tag nv">總評</span><p>氮化鋁體能最好，訊號那一項比較吃虧。玻璃每一項都不差，偏偏最怕摔。</p></div>
+  </div>
+</section>
+<section id="logic">
+  <div class="sec-head">
+    <div class="eyebrow">模組 3 · 表格下的推理</div>
+    <h2>景碩的推理：為什麼核心要夠挺</h2>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag go">正面推理</span>
+      <div class="chainx"><span>抗彎強度高</span><i>→</i><span>變形小</span><i>→</i><span>尺寸穩</span><i>→</i><span>Fit EMIB</span></div>
+      <p><b>EMIB</b> 是 Intel 的技術：在載板裡埋一小片矽橋，把好幾顆晶片接起來。美國科技媒體 The Information 7 月底報導，台積電在開發類似的 EMIB 封裝，合作載板廠是景碩（3189），景碩當時不予評論。</p>
+      <p>這次景碩自己在簡報上寫了 Fit EMIB。這不能視為證實，但值得留意追蹤。</p>
+    </div>
+    <div class="card">
+      <span class="tag risk">反面推理</span>
+      <div class="chainx"><span>材料不夠挺</span><i>→</i><span>核心要做厚</span><i>→</i><span>鍍通孔變深</span><i>→</i><span>孔要打大</span><i>→</i><span>線路密度下降</span></div>
+      <p>鍍通孔是鑽穿之後再鍍銅、讓上下導通的孔。</p>
+      <p class="analogy">牆越厚，穿牆的水管就要越粗，一面牆能穿的管子就變少。</p>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag risk">紅色叉叉的出處</span>
+      <p>引用今年 ECTC（全球最重要的封裝研討會之一）喬治亞理工研究玻璃核心失效的論文。</p>
+      <p>顯微鏡照片顯示：玻璃表面粗糙度大約只有陶瓷的十分之一。太光滑，銅和樹脂反而抓不住；而陶瓷的粗糙度可以調。</p>
+      <p class="analogy">磁磚背面有一條條溝紋，水泥才抓得住。</p>
+    </div>
+    <div class="card">
+      <span class="tag amb">關鍵觀念</span>
+      <p style="font-family:var(--f-display);font-size:1.25rem">粗糙跟平整是兩回事。</p>
+      <p>一張砂紙非常粗，照樣可以平平地貼在桌子上。表面要粗（抓得住），整片要平（不翹曲），兩者並不衝突。</p>
+    </div>
+  </div>
+</section>
+<section id="ceramic">
+  <div class="sec-head">
+    <div class="eyebrow">模組 4 · 景碩的解法</div>
+    <h2>One of Kinsus Solution：陶瓷核心＋TCV</h2>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag nv">結構</span>
+      <ul>
+        <li>上下是傳統 ABF 增層。ABF 是味之素（Ajinomoto）做的絕緣膜，用來一層層往上蓋線路。</li>
+        <li>中間原本的有機核心，換成<b>陶瓷核心</b>。</li>
+        <li>一根根穿過核心的是 <b>TCV</b>（陶瓷通孔）。</li>
+        <li>規格 <span class="num">9+2+9</span>：上下各 9 層增層，中間陶瓷核心兩面各一層線路。</li>
+        <li>尺寸 <span class="num">300×300</span> mm，用 HIP 製程已經做得出來。</li>
+      </ul>
+      <p class="analogy">HIP（熱均壓）在高溫下從四面八方用氣體均勻加壓，把陶瓷裡的小氣孔擠出來，像真空包裝把空氣抽光。</p>
+    </div>
+    <div class="card">
+      <span class="tag amb">美國專利 US 12,740,419</span>
+      <ul>
+        <li>今年 9/15 核准，名稱「抗翹曲強化載板」。</li>
+        <li>做法：在載板裡嵌入堅硬的絕緣板，再用金屬柱穿過去。</li>
+        <li>專利寫明這塊硬板可以是陶瓷、玻璃或碳化矽。</li>
+        <li>台灣在 2023 年 8 月已先申請；第一發明人英文拼音 Ting-Hao Lin，與台上演講的林副總相同。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <h3>陶瓷核心做厚，翹曲砍一半（µm）</h3>
+      <div class="mini" role="img" aria-label="核心 500 微米時翹曲約 360 到 400 微米，800 微米時約 190 微米">
+        <div class="r"><span>厚 500</span><div class="t"><div class="f c-risk" style="width:95%;background:var(--risk)">翹曲 360–400</div></div></div>
+        <div class="r"><span>厚 800</span><div class="t"><div class="f" style="width:47.5%;background:var(--go)">翹曲 ≈190</div></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>代價：孔變深</h3>
+      <p>同樣 50 µm 孔徑，深寬比從過去的 <span class="num">10:1</span> 變成 <span class="num">16:1</span>。剛好回到前面那句：做厚，孔就會變深。</p>
+    </div>
+  </div>
+</section>
+<section id="reliability">
+  <div class="sec-head">
+    <div class="eyebrow">模組 5 · 做得出來，還要撐得久</div>
+    <h2>可靠度測試與虎克定律</h2>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag nv">測試一 · 回焊溫度循環</span>
+      <p>把樣品加熱到 260°C（無鉛回焊的溫度）再降回室溫，看翹完之後能不能回來。</p>
+    </div>
+    <div class="card">
+      <span class="tag nv">測試二 · PCT 壓力鍋測試</span>
+      <p>121°C、濕度 100%、兩大氣壓，把樣品丟進去一直煮，逼濕氣鑽進材料中間，看會不會分層。</p>
+      <p class="analogy">夏天的地磚突然「啪」一聲拱起來。</p>
+    </div>
+  </div>
+  <div class="callout">
+    <strong>結果：尚未完全通過</strong>
+    <p>有些樣品看得到分層，有些條件下沒有。演講者自己說部分條件的風險已經降低，但還不能算完全通過。</p>
+  </div>
+  <div class="formula" aria-label="F 等於 K 乘以 Delta X">
+    <span class="box">F 應力</span><span>＝</span><span class="box hl">K 模數</span><span>×</span><span class="box">ΔX 翹曲</span>
+  </div>
+  <p>景碩的結論收成一條國中理化公式，長得就像虎克定律：同樣的力拉彈簧，彈簧越硬拉長越少。換到板子上，同一個結構的力量差不多，K 越大翹曲就越小，所以核心要夠挺。</p>
+  <div class="g2">
+    <div class="card">
+      <span class="tag risk">為什麼這麼在意翹曲</span>
+      <p>一顆封裝塞的晶片越來越多，焊點越來越小、越精密，對 CTE 差距更敏感；銅線路、樹脂、核心分布又不均勻，應力更大。板子一翹，簡報列出五種出包：</p>
+      <ul>
+        <li>焊點被拉長</li>
+        <li>空焊：錫沒吃上去</li>
+        <li>短路：兩顆錫球黏在一起</li>
+        <li>枕頭效應：看起來貼著，其實沒黏住</li>
+        <li>完全沒碰到</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag amb">共平面性</span>
+      <p>所有焊點的高度要落在同一個平面上。</p>
+      <p class="analogy">桌子四隻腳要一樣長，不然一定有一隻懸空。</p>
+    </div>
+  </div>
+</section>
+<section id="book">
+  <div class="sec-head">
+    <div class="eyebrow">模組 6 · 用百年材料學驗證</div>
+    <h2>景碩的說法，對得起材料學嗎？</h2>
+    <p>參考 Springer 2021 年出版的《Ceramics, Glass and Glass-Ceramics》（作者分別在義大利杜林與烏茲別克塔什干）。書沒有在講晶片，但第三章講磁磚和瓷器的釉，可視為封裝的縮小版。</p>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag nv">第一課 · 釉：燒在陶瓷上的玻璃</span>
+      <ul>
+        <li>釉的 CTE 要比底下的胚體<b>低一點</b>：脆的東西耐壓不耐拉，冷卻時讓胚體把釉「擠著」，釉才會穩。</li>
+        <li>釉長得比胚體多，冷下來會被拉裂，表面一整片細紋。茶杯故意燒成這樣叫「開片」，在晶片上就是報廢。</li>
+        <li>反過來壓力太大、超過介面黏著力，釉就整片剝起來。</li>
+        <li>19 世紀末衛浴陶瓷釉裂是常態。玻璃跟陶瓷黏在一起要配好 CTE，陶瓷業已經處理了一百多年。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag nv">第二課 · 結晶、非晶與玻璃陶瓷</span>
+      <ul>
+        <li>原子排得整整齊齊是結晶，像升旗典禮；排得亂七八糟是非晶質，玻璃是代表，像下課的操場。</li>
+        <li>1953 年，康寧科學家 Donald Stookey 把感光玻璃放進設定 600°C 的爐子，溫控壞掉衝到 900°C。打開一看玻璃變成乳白色板子，夾出來時手一滑掉到地上，沒碎還彈了起來。玻璃裡長出了結晶，同時有玻璃和陶瓷的個性，這就是<b>玻璃陶瓷</b>。</li>
+        <li>大部分應用的結晶約占 3–7 成；配方對了可做到幾乎零熱膨脹，例如透明鍋具、電陶爐面板、天文望遠鏡鏡胚。</li>
+        <li>1990 年 IBM 用堇青石系玻璃陶瓷做出 69 層晶片基板，熱膨脹與矽一樣。</li>
+      </ul>
+      <p class="analogy">老師一吹哨，一部分同學排成小隊，其他人還在旁邊走動。</p>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag risk">第三課 · 相變的陷阱</span>
+      <p>有些結晶到特定溫度會突然「換隊形」，就像升旗典禮一聽到解散，隊伍一下撐大一圈。</p>
+      <ul>
+        <li>石英約 573°C 會變身，長度一下子變 0.45%，所以瓷器冷卻不能太快。</li>
+        <li>另一種二氧化矽結晶約在 230–270°C 變身，冷熱循環時可能裂掉。而無鉛回焊最高 260°C，剛好落在這個區間。</li>
+        <li>書中原則：從室溫到使用溫度之間不應有任何相變，體積一變，應力大到可能直接壞掉。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag amb">第四課 · 沒有單一完美材料（第六章）</span>
+      <p>杜林理工團隊研究固態氧化物電池的玻璃陶瓷封接材料：要把不鏽鋼跟陶瓷黏在一起，在 700–900°C 撐四萬小時以上。</p>
+      <ul>
+        <li>結晶讓材料變強，但結晶太多太硬，熱脹冷縮的力沒地方消化，所以刻意留一部分玻璃。</li>
+        <li>有一種配方在 800°C 久放後玻璃仍占約一半，高溫下慢慢流動化解應力，甚至在冷熱循環中填補小裂縫。</li>
+        <li>代價是另一種材料的接合強度從常溫的 13.9 MPa 在高溫下大幅下滑。</li>
+      </ul>
+      <p class="analogy">新皮鞋硬硬的，墊一塊軟鞋墊就舒服多了；但鞋墊太軟，鞋子就撐不住。</p>
+    </div>
+  </div>
+  <p class="thesis">這一章的結論：沒有一種單一完美的封接材料，要看設計和使用條件。這也是本主題的底層邏輯。</p>
+</section>
+<section id="drill">
+  <div class="sec-head">
+    <div class="eyebrow">模組 7 · 陶瓷的第一關</div>
+    <h2>陶瓷打孔有多難</h2>
+    <p>參考 2023 年《Optics &amp; Laser Technology》一篇回顧論文，整理氧化鋁陶瓷基板的雷射鑽孔（用於航太、5G、功率半導體、大功率 LED）。景碩比的是氮化鋁、用途也不同，但難度很有參考價值。</p>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag nv">業界的要求</span>
+      <ul>
+        <li>板厚 300–1,000 µm</li>
+        <li>孔徑 50–100 µm</li>
+        <li>每秒 20 孔以上</li>
+        <li>上下孔徑差 5% 以內</li>
+        <li>圓度 95% 以上</li>
+        <li>孔壁幾乎不能有裂紋</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag risk">難在哪裡：魚與熊掌</span>
+      <ul>
+        <li>白色氧化鋁對常見的 1064 奈米雷射吸收率只有 4.6%，就像拿手電筒照白牆，大部分光沒被吃進去。</li>
+        <li>飛秒、皮秒等超快雷射孔很漂亮，但通常每秒不到 1 孔。</li>
+        <li>也有研究衝到每秒 300 孔，孔卻變成上 49 µm、下 22 µm 的漏斗型。</li>
+        <li>品質達標的做法多半卡在每秒 20 孔以內。</li>
+        <li>論文看好的方向：兩種雷射接力，或泡在水裡打。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <h3>算一算：一片板子打 10 萬個孔要多久</h3>
+    <div class="mini" role="img" aria-label="每秒 20 孔約需 1.4 小時，每秒 1 孔約需 27.8 小時">
+      <div class="r"><span>每秒 20 孔</span><div class="t"><div class="f" style="width:5%;background:var(--go)">≈1.4 小時</div></div></div>
+      <div class="r"><span>每秒 1 孔</span><div class="t"><div class="f" style="width:100%;background:var(--risk)">≈27.8 小時（一天多）</div></div></div>
+    </div>
+    <p class="eyebrow">依上述條件試算：100,000 ÷ 20 ÷ 3,600 ≈ 1.4；100,000 ÷ 1 ÷ 3,600 ≈ 27.8。</p>
+  </div>
+</section>
+<section id="stocks">
+  <div class="sec-head">
+    <div class="eyebrow">模組 8 · 台股相關</div>
+    <h2>與陶瓷題材相關的三家</h2>
+    <p>依產業鏈位置：景碩做核心板、中釉做材料、雷科做鑽孔設備。</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>公司</th><th>角色</th><th>當時進度</th><th>提醒</th></tr></thead>
+    <tbody>
+      <tr><td>景碩 <span class="code num">3189</span></td><td>核心板</td><td>TPCA 簡報、陶瓷核心 9+2+9 樣品、美國專利 US 12,740,419。短期撐住它的主要是 ABF 本業：9 月營收 51.81 億元，年增 44.5%</td><td>陶瓷核心還在實驗室；Fit EMIB 不當證實，但值得追蹤</td></tr>
+      <tr><td>中釉 <span class="code num">1809</span></td><td>材料</td><td>9/24 爆量漲停。1974 年成立，本業就是「釉」，50 多年都在讓玻璃和陶瓷好好相處；分陶瓷、建材、新材料三個事業部，新材料已出貨車燈用螢光玻璃片，今年前 8 月出貨量年增近 50%。先與工研院開發低損耗類晶玻璃材料；2025 年與日本山村硝子、山村光電、工研院簽 MOU，做大面積、低介電、高強度的玻璃陶瓷基板，日方今年 4 月公布瞄準 AI 加速器、資料中心 GPU、高速通訊模組。6 月法說提到要解決玻璃 TGV 加工易脆裂（與景碩的紅叉叉是同一個痛點）。初期樣品約 310 mm，量產目標 510 mm 等級</td><td>公司自己說產品還在研發；營收主要靠色釉、建材、螢光玻璃片；去年 EPS 只有 0.19 元；沒有公開資訊顯示它供應景碩</td></tr>
+      <tr><td>雷科 <span class="code num">6207</span></td><td>雷射鑽孔設備</td><td>玻璃端推 TGV 整線方案。陶瓷端：總經理 9 月提到 TCV 設備拿到 3–5 億元訂單，透過日系客戶間接打進美系 GPU、CPU 大廠，預計第四季少量出貨。在手設備訂單超過 10 億元，能見度到明年上半年；自製設備毛利率約 40–50%；今年目標年增三成、拚 14 億元以上；9 月營收 1.15 億元，年增 35%，累計年增 11%</td><td>公司沒公開這批 TCV 設備用在哪一段，不能直接與景碩陶瓷核心畫上等號；高階雷射頭交期拉長到 4.5–5 個月；晶圓修阻設備今年認列從原估約 10 台下修到約 3 台，訂單還在但認列往後挪</td></tr>
+    </tbody>
+  </table></div>
+  <h3>誰最有機會先反映在營收上</h3>
+  <div class="rank">
+    <div><span class="pos">最快</span><strong>雷科</strong><p>TCV 訂單已在手</p></div>
+    <div><span class="pos">其次</span><strong>中釉</strong><p>還在研發，要等客戶送樣</p></div>
+    <div><span class="pos">最遠</span><strong>景碩陶瓷核心</strong><p>還在實驗室，短期看 ABF 本業</p></div>
+  </div>
+</section>
+<section id="lamps">
+  <div class="sec-head">
+    <div class="eyebrow">模組 9 · 結論與追蹤</div>
+    <h2>這幾盞燈還沒亮之前，先當研究題目</h2>
+  </div>
+  <div class="lamps">
+    <div class="card"><div class="lamp"><span class="dot"></span><div><h3>景碩陶瓷核心</h3><b>有沒有客戶在認證</b></div></div></div>
+    <div class="card"><div class="lamp"><span class="dot"></span><div><h3>中釉玻璃陶瓷基板</h3><b>有沒有開始送樣</b></div></div></div>
+    <div class="card"><div class="lamp"><span class="dot half"></span><div><h3>雷科 TCV 設備</h3><b>有沒有追加訂單（已有首批訂單）</b></div></div></div>
+  </div>
+  <p class="eyebrow">燈號狀態為 2026/10/30 的整理：雷科已有首批訂單，以半亮表示；另兩項尚未有公開進度。</p>
+  <ol class="three">
+    <li>玻璃還沒開始大量生產，就已經有人在準備下一條路。</li>
+    <li>陶瓷這個學生也還在考試：分層、打孔速度、成本，一題一題都還沒交卷。</li>
+    <li>沒有一種單一完美的材料，要看設計與使用條件。</li>
+  </ol>
+  <div class="callout"><strong>思考題</strong><p>景碩那張體適能表，你會選哪一位選手？跑到最後是玻璃、陶瓷，還是有機撐到底？寫下你的選擇與理由。</p></div>
+</section>
+<div class="next-steps">
+  <a href="study.html#ceramic"><small>檢查自己學會了沒</small><strong>本主題學習題</strong></a>
+  <a href="glossary.html#ceramic"><small>看不懂的詞都在這裡</small><strong>本主題名詞辭典</strong></a>
+  <a href="companies.html#ceramic"><small>查本主題提到的標的</small><strong>本主題公司索引</strong></a>
+</div>
+<div class="pager"><a href="glass.html">← 玻璃基板</a><a href="compare.html">跨主題對照 →</a></div>
+<footer>
+  <p>內容為各主題標示日期當下的產業觀察整理，數據未另行查證，日後可能已有變動；提及之公司與商品不構成任何投資建議，請自行查證並判斷。</p>
+</footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

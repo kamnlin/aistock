@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<title>AI 資本支出｜AI 產業與存股知識地圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">AI 產業與存股知識地圖</a><nav aria-label="網站導覽"><a href="index.html">首頁</a><a href="compare.html">跨主題對照</a><a href="tracker.html">追蹤清單</a><a href="tools.html">試算工具</a><a href="glossary.html">名詞辭典</a><a href="companies.html">公司索引</a><a href="study.html">學習區</a></nav></header>
+<header class="hero">
+  <div class="eyebrow">AI 產業鏈 · 第 2 個主題，共 6 個</div>
+  <h1>需求還在，<em>股價照樣會跌</em></h1>
+  <p class="lede">用租車行模型看懂雲端資本支出、供給瓶頸與這波殺盤，再把風險管理變成可執行的原則。</p>
+  <div class="meta"><span>主題 <b>AI 資本支出</b></span><span>資料時點 <b class="num">2026/11/6</b></span></div>
+</header>
+<nav class="toc" aria-label="章節導覽"><div class="toc-scroll"><a href="#overview">總覽</a><a href="#model">租車行模型</a><a href="#capex">資本支出</a><a href="#bottleneck">供給瓶頸</a><a href="#selloff">殺盤與疑慮</a><a href="#valuation">估值邏輯</a><a href="#stockpick">選股三問</a><a href="#risk">資金四原則</a><a href="#dashboard">儀表板四錶</a><a href="#mindset">市場心理</a><a href="study.html#capex">學習題</a></div></nav>
+<section id="overview">
+  <div class="sec-head">
+    <div class="eyebrow">總覽 · 一條因果鏈</div>
+    <h2>主題總覽</h2>
+    <p>本主題可以濃縮成五個環環相扣的步驟。前三步講產業「為什麼還很熱」，後兩步講市場「為什麼還是跌」以及投資人該怎麼自保。</p>
+  </div>
+  <p class="thesis">核心論點：AI 需求沒有熄火，但基本面好不等於股價不跌。這一波最值得學的是風險管理。</p>
+  <div class="chain">
+    <a class="link" href="#capex"><span class="step">STEP 1</span><strong>車行繼續買車</strong><small>五大雲端 CapEx 年增 95%，2027 估再多花 4,000–5,000 億美元</small></a>
+    <a class="link" href="#bottleneck"><span class="step">STEP 2</span><strong>車開不出去</strong><small>電力不足、記憶體與 CPU 缺料、零件交期拉長</small></a>
+    <a class="link" href="#bottleneck"><span class="step">STEP 3</span><strong>中間被夾住</strong><small>組裝廠「不齊套」無法出貨、零件漲價卻漲不了售價</small></a>
+    <a class="link" href="#selloff"><span class="step">STEP 4</span><strong>市場起疑</strong><small>現金流、融資成本、交付時程三大疑慮未解，本益比被收回</small></a>
+    <a class="link" href="#risk"><span class="step">STEP 5</span><strong>投資人自保</strong><small>選股三問、資金保護四原則、儀表板四錶持續追蹤</small></a>
+  </div>
+  <div class="callout">
+    <strong>事件起點（10/28 美股盤後）</strong>
+    <p>微軟財務長 Amy Hood 在法說會說：「some third-party capacity deliveries we expected in Q1 were delayed」，意思是原本第一季要交給微軟的第三方算力延後了。幫微軟出租算力的 CoreWeave 盤後跌 5.8%、Nebius 跌 6.3%，微軟自己卻漲約 4%。這個反差是整件事的關鍵：微軟少花的錢跟「想不想花」無關，是車還沒交。</p>
+  </div>
+</section>
+<section id="model">
+  <div class="sec-head">
+    <div class="eyebrow">模組 1 · 核心心智模型</div>
+    <h2>把 AI 供應鏈想成一家租車行</h2>
+    <p>這是本主題的骨架，後面所有數字都掛在這張對照表上。先建立這張表，複雜的財報用語就有地方放。</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>車行裡的角色</th><th>真實世界對應</th><th>代表公司</th></tr></thead>
+    <tbody>
+      <tr><td>大車行</td><td>雲端服務大廠（CSP），先投入資金買車，再按小時出租</td><td>AWS（亞馬遜）、微軟、Google、Meta、甲骨文</td></tr>
+      <tr><td>租車的客人</td><td>AI 公司與各行各業的企業</td><td>OpenAI 等</td></tr>
+      <tr><td>車子</td><td>AI 伺服器機櫃（以「櫃」計算）</td><td>輝達 VR200、Google TPU v8</td></tr>
+      <tr><td>停車場</td><td>資料中心</td><td>以 GW（吉瓦）衡量容量</td></tr>
+      <tr><td>充電樁</td><td>電力</td><td>電網、變壓器</td></tr>
+      <tr><td>幫車行組車的</td><td>伺服器組裝代工廠</td><td>鴻海、廣達、緯創、英業達、緯穎</td></tr>
+      <tr><td>零件行</td><td>上游零組件：記憶體、CPU、GPU、電路板等</td><td>台光電、欣興、台達電等</td></tr>
+      <tr><td>同業車行</td><td>Neocloud：自己買車蓋停車場，再整批長租給大車行</td><td>CoreWeave、Nebius</td></tr>
+      <tr><td>買車＋長租總花費</td><td>資本支出（CapEx）</td><td>每季財報揭露</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section id="capex">
+  <div class="sec-head">
+    <div class="eyebrow">模組 2 · 需求端</div>
+    <h2>資本支出：單看微軟像踩煞車，五家一起看油門還在踩</h2>
+  </div>
+
+  <div class="chart" role="img" aria-label="2026 年第三季雲端大廠資本支出長條圖">
+    <h3>本季各大車行的買車預算（億美元）</h3>
+    <div class="bars">
+      <div class="bar-row"><div class="lab">亞馬遜<small>Q3</small></div><div class="track"><div class="fill" style="width:78%">773</div><span class="yoy" style="left:78%">+120%</span></div></div>
+      <div class="bar-row"><div class="lab">Google<small>Q3</small></div><div class="track"><div class="fill" style="width:51.9%">514</div><span class="yoy" style="left:51.9%">+115%</span></div></div>
+      <div class="bar-row"><div class="lab">微軟<small>FY Q1 含融資租賃</small></div><div class="track"><div class="fill" style="width:45.6%;background:var(--accent)">452</div><span class="yoy" style="left:45.6%;padding-left:8px">+30%</span><div class="expect" style="left:51.2%"><span>市場預期 507</span></div></div></div>
+      <div class="bar-row"><div class="lab">Meta<small>Q3</small></div><div class="track"><div class="fill" style="width:35.2%">349</div><span class="yoy" style="left:35.2%">+80%</span></div></div>
+    </div>
+    <p class="note">綠字為年增率。法人加總五大雲端（含甲骨文）第三季資本支出為 <span class="num">2,373</span> 億美元，年增 <span class="num">95%</span>，接近翻倍。微軟財年從 7 月開始，FY Q1 即 7–9 月，與其他家的 Q3 同期。</p>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <span class="tag amb">拆解微軟的「少花」</span>
+      <h3>為什麼 452 億低於預期，卻不是需求變弱</h3>
+      <ul>
+        <li><b>認列時點：</b>融資租賃（finance lease）要等租約開始、對方實際交出算力那天，整筆本金才算進資本支出。</li>
+        <li><b>全年只少 3%：</b>2026 日曆年資本支出從 1,750 億下修到 1,700 億，少 50 億。</li>
+        <li><b>錢是挪走不是取消：</b>延後的算力挪到下半財年（2027 年 1–6 月），第二季資本支出仍會超過 500 億。</li>
+        <li><b>客人沒變少：</b>Azure 第一季年增 48%，第二季指引 49% 甚至 50%，還在加速，需求大於供給。</li>
+      </ul>
+      <p class="analogy">車子還沒開進你的停車場，這筆錢在帳上當然掛零。</p>
+    </div>
+    <div class="card">
+      <span class="tag go">其他車行還在加碼</span>
+      <h3>各家的訊號</h3>
+      <ul>
+        <li><b>亞馬遜：</b>比市場預期多出約 30%；2027 年會花得「明顯更多」。</li>
+        <li><b>Google：</b>連手上有自家 TPU，第三季末也開始向第三方租算力；2027 年「大幅增加」。</li>
+        <li><b>Meta：</b>全年資本支出區間下緣從 1,300 億上調到 1,350 億。</li>
+        <li><b>微軟：</b>2027 年上半年還會再加速，延後的錢也滾進來。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="g3">
+    <div class="card"><span class="tag nv">2027 五大雲端 CapEx</span><div class="big">1.14 兆<small> 美元・市場共識</small></div><p>法人估更高，<span class="num">1.2–1.3</span> 兆。比 2026 年再多花 <span class="num">4,000–5,000</span> 億，光是多出來的部分就跟五大去年一整年的資本支出差不多。</p></div>
+    <div class="card"><span class="tag nv">驗算法一 · 數車子</span><div class="big">8–8.5 萬櫃<small> 輝達 VR200</small></div><p>每櫃超過 <span class="num">700</span> 萬美元；另有 Google TPU v8 約 <span class="num">20</span> 萬櫃。</p></div>
+    <div class="card"><span class="tag nv">驗算法二 · 算停車場</span><div class="big">24 GW<small> 2027 新增資料中心</small></div><p>比 2026 年的 <span class="num">17</span> GW 還多。唯一的變數是電：車買得到，充電樁沒電一樣開不出去。</p></div>
+  </div>
+</section>
+<section id="bottleneck">
+  <div class="sec-head">
+    <div class="eyebrow">模組 3 · 供給端</div>
+    <h2>供給瓶頸：電不夠、料不齊、價錢漲</h2>
+    <p>需求很強，但車子交不出去。瓶頸從最上游的電力一路傳到中間的組裝廠，最後連不在 AI 名單上的產業也被波及。</p>
+  </div>
+  <div class="g3">
+    <div class="card">
+      <span class="tag risk">瓶頸一 · 電力</span>
+      <h3>有空間，沒電開機</h3>
+      <ul>
+        <li>亞馬遜「Early Rack Receipt」（提前收機櫃）：約 50 億美元的 GB300 機櫃先收進倉庫，之後每月還有約 30 億（Business Insider，10/20）。</li>
+        <li>Nebius 新澤西資料中心第一期原訂 4 個月，實際花了 10–11 個月。</li>
+        <li>變壓器部分零件交期長達 3–5 年。</li>
+      </ul>
+      <p class="analogy">買了電動車，交車才發現社區充電樁還在等台電送電。</p>
+    </div>
+    <div class="card">
+      <span class="tag risk">瓶頸二 · 零件漲價</span>
+      <h3>預算有一部分是被漲價撐大的</h3>
+      <ul>
+        <li>TrendForce 預估第四季一般型 DRAM 合約價季增 10–15%，NAND Flash 季增 15–20%。</li>
+        <li>法人認為雲端資本支出一直上修，主因之一是記憶體漲價；微軟也說資本支出包含更高的記憶體與儲存成本。</li>
+      </ul>
+      <p class="analogy">同樣花一塊錢，買到的車變少了。</p>
+    </div>
+    <div class="card">
+      <span class="tag risk">瓶頸三 · CPU</span>
+      <h3>代理式 AI 讓 CPU 也緊張</h3>
+      <ul>
+        <li>代理式 AI（Agentic AI）讓 CPU 工作量持續增加。</li>
+        <li>微軟下半財年的加速項目，第一個點名的就是 CPU。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="g3">
+    <div class="card">
+      <span class="tag amb">傳導 · 不齊套</span>
+      <h3>缺一味就出不了門</h3>
+      <p>英業達 8 月法說會表示記憶體、CPU、PCB 通通缺，產品「不齊套」無法組裝出貨，預估 8–9 月更嚴峻、第四季稍好。料錢先壓在倉庫，營收要等出貨、客戶驗收後才進得來。</p>
+      <p class="analogy">福特把幾千台缺晶片的新皮卡停在肯塔基州賽車場等晶片，帳上一台都賣不出去。</p>
+    </div>
+    <div class="card">
+      <span class="tag amb">傳導 · 漲不了價</span>
+      <h3>組裝廠先吞差價</h3>
+      <p>組裝廠的客戶是全世界最會談價格的公司。零件漲價要等下一輪議價，中間的落差只能自己吞。英業達表示毛利率下滑有一部分來自零組件漲價。</p>
+      <p class="analogy">車價早談好了，零件卻一直漲，差價只能從自己口袋掏。</p>
+    </div>
+    <div class="card">
+      <span class="tag amb">外溢 · 非 AI 族群</span>
+      <h3>不在名單上的人更苦</h3>
+      <p>TrendForce 提到，筆電品牌把主流機種的 SSD 容量往下調。</p>
+      <p class="analogy">車價不敢漲，只好把配備減掉。</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>專業投資人的警鐘：長鞭效應（Bullwhip Effect）</strong>
+    <p>缺貨時每個人都怕拿不到，於是多訂一點、早收一點（亞馬遜先收機櫃就是例子）。一旦缺料解除，多下的單會以放大的方式縮回去，就像 2021 年搶晶片、2022 年庫存調整。博通執行長陳福陽 10/12 在新加坡說「記憶體短缺一年後可能就不再是問題」。這句話可視為提醒：缺料舒緩是好消息，也是開始檢查庫存的時候。</p>
+  </div>
+</section>
+<section id="selloff">
+  <div class="sec-head">
+    <div class="eyebrow">模組 4 · 市場端</div>
+    <h2>殺盤三波，收斂成三項疑慮</h2>
+    <p>需求這麼強，為什麼全球 AI 股還是大幅拉回？十月的下跌可整理成三波，背後的擔心可以收斂成三項到現在都還沒有答案的疑慮。</p>
+  </div>
+  <div class="g2">
+    <div class="timeline">
+      <div class="wave"><span class="when">第一波 · 10 月中</span><p>陳福陽在同一場論壇說「最大的限制因素可能是資本」。美國晶片股連跌八天，2008 年以來最長。</p></div>
+      <div class="wave"><span class="when">第二波 · 10/21</span><p>Meta 財報自由現金流十多年來首度轉負，並宣布新增無投票權 C 股，理由之一是替 AI 投資籌錢。隔天費半跌 6.7%，距 6 月高點已超過 26%。</p></div>
+      <div class="wave"><span class="when">第三波 · 10 月底</span><p>科技巨頭財報週加上微軟那句話。10/30 台股加權指數一天跌 1,156 點，台達電跌停，PCB 族群紛紛被賣出。</p></div>
+    </div>
+    <div class="card">
+      <span class="tag amb">另外兩個隱憂</span>
+      <p><b>和蛋塔效應相反：</b>台灣人熟悉的泡沫是客人突然不來了；AI 現在是客人還在排隊，亞馬遜、Google、微軟手上的預約單合計超過 <span class="num">1.8</span> 兆美元。</p>
+      <p><b>折舊：</b>微軟第一季資本支出約四分之三花在 CPU、GPU 等短命資產，車一開出門就掉價，新款一年換一代。</p>
+      <p><b>客戶集中：</b>微軟 2026 年 1 月揭露的 <span class="num">6,250</span> 億美元 RPO，約 <span class="num">45%</span> 來自 OpenAI，而這位大客戶自己還在燒錢。</p>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="card"><span class="tag risk">疑慮一 · 現金流壓力</span><div class="big">97%</div><p>法人估近 12 個月五大雲端資本支出已吃掉營業現金流的 97%；2027 年每賺 100 元淨利要花 186 元買設備；第三季五家自由現金流加總已轉負。</p></div>
+    <div class="card"><span class="tag risk">疑慮二 · 融資成本</span><div class="big">借得到嗎？</div><p>自己的錢不夠就要向外借，借不借得到、利息多高都是變數。英特爾執行長陳立武說眼前挑戰是「資本與資本成本」；CoreWeave 公司債殖利率一度被推到很高的水準。</p></div>
+    <div class="card"><span class="tag risk">疑慮三 · 交付時程</span><div class="big">跨季遞延</div><p>電力、資料中心、設備交期任何一個卡住，訂單就往後延，這一季的營收跑到下一季。股價最討厭這種不確定性。</p></div>
+  </div>
+  <p class="thesis">法人的解讀很直接：雲端大廠自由現金流轉負、融資疑慮升高，是 AI 供應鏈評價下修的主因。三項疑慮只要有一項沒解開，市場就很難把本益比還給這些公司。</p>
+</section>
+<section id="valuation">
+  <div class="sec-head">
+    <div class="eyebrow">模組 5 · 估值邏輯</div>
+    <h2>基本面好，不代表股價一定漲</h2>
+    <p>這是本主題最重要的觀念，勤誠是具代表性的案例。</p>
+  </div>
+  <div class="formula" aria-label="股價等於 EPS 乘以本益比">
+    <span class="box">股價</span><span>＝</span><span class="box">EPS（獲利）</span><span>×</span><span class="box hl">本益比（市場願意給的倍數）</span>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag go">基本面：一路長大</span>
+      <ul>
+        <li>四大平台全包的六家廠商之一</li>
+        <li>6 月單月營收 32.4 億，年增 98%；第二季創單季新高</li>
+        <li>前九個月營收 223 億，年增 46%</li>
+        <li>外資 6–7 月報告持續看好；法人預估 2026 年 EPS 成長四成多</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag risk">股價：跌掉超過一半</span>
+      <div class="pair" role="img" aria-label="勤誠股價從 1500 元跌到約 700 元，本益比從 37 倍降到約 17 倍">
+        <div class="r"><span>股價 6 月</span><div class="t"><div class="f" style="width:100%;background:var(--navy)">1,500+</div></div></div>
+        <div class="r"><span>股價 11 月</span><div class="t"><div class="f" style="width:46.7%;background:var(--risk)">≈700</div></div></div>
+        <div class="r"><span>本益比 6 月</span><div class="t"><div class="f" style="width:100%;background:var(--navy)">≈37 倍</div></div></div>
+        <div class="r"><span>本益比 10 月底</span><div class="t"><div class="f" style="width:45.9%;background:var(--risk)">≈17 倍</div></div></div>
+      </div>
+      <p>EPS 沒變差，是本益比被砍半。再加上 9 月營收年增率放慢到 13.8%：市場看的是成長的方向，不是營收有沒有創新高。</p>
+      <p class="analogy">車子性能沒變、外觀沒變、沒擦撞，二手車行情卻一直往下掉。</p>
+    </div>
+  </div>
+</section>
+<section id="stockpick">
+  <div class="sec-head">
+    <div class="eyebrow">模組 6 · 選股框架</div>
+    <h2>供應鏈選股三問與族群地圖</h2>
+  </div>
+  <div class="g3">
+    <div class="card"><span class="tag nv">問題一</span><h3>有幾家車行跟你買？</h3><p>客戶越分散，營收越不會大起大落。</p></div>
+    <div class="card"><span class="tag nv">問題二</span><h3>你在缺料名單上嗎？有議價能力嗎？</h3><p>缺料名單上的廠商能漲價；被夾在中間的只能吞成本。</p></div>
+    <div class="card"><span class="tag nv">問題三</span><h3>2027 年的成長，股價已經先付了多少？</h3><p>看本益比反映了多少預期，預期越滿，成長慢一點就越危險。</p></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>族群</th><th>代表廠商</th><th>當時觀點</th></tr></thead>
+    <tbody>
+      <tr><td>四大平台全包</td><td>台達電（電源）、奇鋐・健策（散熱）、台光電（CCL）、欣興（ABF 載板）、勤誠（機殼）</td><td>營收較不會大起大落，但勤誠證明「營收穩，股價不一定穩」；台達電 10/30 也跌停。</td></tr>
+      <tr><td>缺料名單上的 PCB</td><td>台光電、台燿、金像電、欣興</td><td>議價能力最好、漲最多，法人估 2027 EPS 仍成長七成到近一倍；但這波回檔也很兇，都遇過跌停。</td></tr>
+      <tr><td>組裝廠</td><td>鴻海、廣達、緯創、緯穎</td><td>2027 本益比約 6–11 倍，便宜是有原因的。11 月中旬第三季財報的毛利率能否守住是關鍵。</td></tr>
+      <tr><td>高預期族群</td><td>聯亞（2027 本益比 &gt;100 倍）、信驊（近 50 倍）</td><td>預期已經很滿，成長只要慢一點，股價壓力就大。</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section id="risk">
+  <div class="sec-head">
+    <div class="eyebrow">模組 7 · 操作紀律</div>
+    <h2>資金保護四原則</h2>
+    <p>保護資金是第一優先。股市裡最貴的學費，常常是看對了產業、看對了公司、看對了基本面，卻押錯了部位。</p>
+  </div>
+  <div class="g2">
+    <div class="card rule"><span class="n">1</span><div><h3>基本面是選股起點，不是買進理由</h3><p>法人看好跟股價走勢是兩回事。股價跌破趨勢，要尊重市場。</p></div></div>
+    <div class="card rule"><span class="n">2</span><div><h3>部位要控制、要分散</h3><p>很多人持股集中在同一條供應鏈（ABF、CCL），一個疑慮出來整籃一起破。不要用融資追高、開大槓桿。</p></div></div>
+    <div class="card rule"><span class="n">3</span><div><h3>出場條件在買進前就寫好</h3><p>跌到哪裡減碼、跌到哪裡停損，先想好、先寫下來，不要等虧損擴大才想。</p></div></div>
+    <div class="card rule"><span class="n">4</span><div><h3>不要因為看好就一路持有</h3><p>從 1,500 跌到 700，每一段都有人覺得已經很便宜。手上留點現金，等三項疑慮慢慢有答案再分批買回，也不會太遲。</p></div></div>
+  </div>
+</section>
+<section id="dashboard">
+  <div class="sec-head">
+    <div class="eyebrow">模組 8 · 持續追蹤</div>
+    <h2>車行儀表板上的四個錶</h2>
+    <p>這四個錶對應前面的疑慮，是之後判斷局勢的追蹤清單。綠色與紅色的訊號判讀，是依本主題邏輯整理的對照。</p>
+  </div>
+  <div class="g4">
+    <div class="card gauge">
+      <svg viewBox="0 0 72 44" aria-hidden="true"><path d="M6 40a30 30 0 0 1 60 0" fill="none" stroke="var(--line)" stroke-width="6"/><path d="M6 40a30 30 0 0 1 45-26" fill="none" stroke="var(--accent)" stroke-width="6"/><line x1="36" y1="40" x2="50" y2="18" stroke="var(--ink)" stroke-width="2.5"/><circle cx="36" cy="40" r="3.5" fill="var(--ink)"/></svg>
+      <h3>交車速度</h3>
+      <p>微軟第二季資本支出有沒有超過 500 億美元。</p>
+      <p class="when">觀察時點：2027 年 1 月底微軟法說會</p>
+      <div class="signal"><div class="ok"><b>綠</b>超過 500 億，延後只是時間差</div><div class="bad"><b>紅</b>再度低於預期且原因不明</div></div>
+    </div>
+    <div class="card gauge">
+      <svg viewBox="0 0 72 44" aria-hidden="true"><path d="M6 40a30 30 0 0 1 60 0" fill="none" stroke="var(--line)" stroke-width="6"/><path d="M6 40a30 30 0 0 1 52-18" fill="none" stroke="var(--go)" stroke-width="6"/><line x1="36" y1="40" x2="55" y2="24" stroke="var(--ink)" stroke-width="2.5"/><circle cx="36" cy="40" r="3.5" fill="var(--ink)"/></svg>
+      <h3>預約單</h3>
+      <p>Backlog 與 RPO 有沒有繼續變大，大客戶占比有沒有下降。</p>
+      <p class="when">觀察時點：各雲端大廠每季財報</p>
+      <div class="signal"><div class="ok"><b>綠</b>持續成長、客戶更分散</div><div class="bad"><b>紅</b>成長停滯或更依賴單一客戶</div></div>
+    </div>
+    <div class="card gauge">
+      <svg viewBox="0 0 72 44" aria-hidden="true"><path d="M6 40a30 30 0 0 1 60 0" fill="none" stroke="var(--line)" stroke-width="6"/><path d="M6 40a30 30 0 0 1 18-27" fill="none" stroke="var(--risk)" stroke-width="6"/><line x1="36" y1="40" x2="22" y2="20" stroke="var(--ink)" stroke-width="2.5"/><circle cx="36" cy="40" r="3.5" fill="var(--ink)"/></svg>
+      <h3>油錶</h3>
+      <p>自由現金流、發債與發新股、融資成本。直接對應三項疑慮。</p>
+      <p class="when">觀察時點：財報與公司債市場</p>
+      <div class="signal"><div class="ok"><b>綠</b>現金流回正、債券殖利率回落</div><div class="bad"><b>紅</b>持續增資發債、融資利率攀升</div></div>
+    </div>
+    <div class="card gauge">
+      <svg viewBox="0 0 72 44" aria-hidden="true"><path d="M6 40a30 30 0 0 1 60 0" fill="none" stroke="var(--line)" stroke-width="6"/><path d="M6 40a30 30 0 0 1 32-30" fill="none" stroke="var(--accent)" stroke-width="6"/><line x1="36" y1="40" x2="38" y2="16" stroke="var(--ink)" stroke-width="2.5"/><circle cx="36" cy="40" r="3.5" fill="var(--ink)"/></svg>
+      <h3>零件價格與組裝廠體溫</h3>
+      <p>記憶體合約價漲幅有沒有收斂；代工廠的毛利率與存貨。</p>
+      <p class="when">觀察時點：11 月中旬代工廠第三季財報</p>
+      <div class="signal"><div class="ok"><b>綠</b>毛利率守住、存貨健康</div><div class="bad"><b>紅</b>毛利再降、存貨堆高（留意長鞭效應）</div></div>
+    </div>
+  </div>
+</section>
+<section id="mindset">
+  <div class="sec-head">
+    <div class="eyebrow">模組 9 · 心法</div>
+    <h2>油門還踩得很深，只是路上的坑變多了</h2>
+  </div>
+  <blockquote>行情總在悲觀中產生，在懷疑中成長，在樂觀中成熟，在興奮中結束。<cite>市場格言（源自投資人約翰．坦伯頓）。當時判斷這一波市場正處於「懷疑」階段。懷疑與波動本身不是壞事：它把價格壓回較合理的位置，也淘汰準備不足的投資人。</cite></blockquote>
+  <div class="g2">
+    <div class="card"><span class="tag nv">歷史對照</span><p>2022 年半導體庫存調整，很多人在最悲觀時下車；後來 AI 行情從 2023 年開始，一走就是好幾年。保護資金的目的，是讓下一段行情來時手上還有資金。留得青山在，不怕沒柴燒。</p></div>
+    <div class="card"><span class="tag go">方向沒變</span><p>油錶有疑慮、路上有坑洞，但五大雲端 2027 年估再多花 4,000–5,000 億，預約單還在變多，台灣的伺服器、散熱、電源、PCB 幾乎每一櫃都用得到。以 2027 年獲利來看，不少知名股的本益比已修正不少。</p></div>
+  </div>
+  <h3>三句話總結</h3>
+  <ol class="three">
+    <li>微軟少花的錢是延後的交車：2026 年只少 3%，2027 年法人估五大雲端還要再多花 4,000–5,000 億美元。</li>
+    <li>這波拉回，市場最怕的是現金流、融資成本與交付時間，三項疑慮都還沒有答案。</li>
+    <li>基本面好不好，不代表股價會不會漲（勤誠就是例子）。操作上先保護資金，再談報酬率。</li>
+  </ol>
+</section>
+<div class="next-steps">
+  <a href="study.html#capex"><small>檢查自己學會了沒</small><strong>本主題學習題</strong></a>
+  <a href="glossary.html#capex"><small>看不懂的詞都在這裡</small><strong>本主題名詞辭典</strong></a>
+  <a href="companies.html#capex"><small>查本主題提到的標的</small><strong>本主題公司索引</strong></a>
+</div>
+<div class="pager"><a href="saving.html">← 存股五路線</a><a href="ems.html">AI 伺服器代工 →</a></div>
+<footer>
+  <p>內容為各主題標示日期當下的產業觀察整理，數據未另行查證，日後可能已有變動；提及之公司與商品不構成任何投資建議，請自行查證並判斷。</p>
+</footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

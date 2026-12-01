@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<title>存股五路線｜AI 產業與存股知識地圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.mini{display:grid;gap:8px}
+.mini .r{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;font-size:.85rem}
+.mini .t{height:24px;background:var(--bg);border-radius:3px}
+.mini .f{height:100%;border-radius:3px;display:flex;align-items:center;padding:0 8px;font-family:var(--f-num);font-size:.8rem;font-weight:600;color:var(--surface);white-space:nowrap;min-width:fit-content}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.routes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.routes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.routes{grid-template-columns:1fr}}
+.route{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:6px;align-content:start;text-decoration:none;color:inherit}
+.route:hover{border-color:var(--accent)}
+.route .k{font-family:var(--f-num);font-size:.75rem;color:var(--accent)}
+.route strong{font-family:var(--f-display);font-size:1.05rem}
+.route small{font-size:.82rem;color:var(--muted);line-height:1.55}
+.stack{display:flex;height:34px;border-radius:4px;overflow:hidden}
+.stack div{display:flex;align-items:center;padding:0 10px;font-size:.82rem;font-weight:500;color:var(--surface);white-space:nowrap}
+.ends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.ends > div{padding:16px;border-right:1px solid var(--line);display:grid;gap:4px}
+.ends > div:last-child{border-right:0}
+.ends strong{font-family:var(--f-display);font-size:1.2rem}
+@media (max-width:640px){.ends{grid-template-columns:1fr}.ends > div{border-right:0;border-bottom:1px solid var(--line)}.ends > div:last-child{border-bottom:0}}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:16px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.fields{grid-template-columns:1fr}}
+.fields label{display:grid;gap:4px;font-size:.82rem;color:var(--muted)}
+.fields input{font:inherit;font-family:var(--f-num);font-size:1rem;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-width:0;width:100%}
+.out{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
+.out .big{color:var(--accent)}
+.out p{font-size:.88rem;color:var(--muted)}
+.exp-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}
+.exp-row .nm{font-size:.9rem;font-weight:500;padding-bottom:8px}
+.exp-row .res{font-family:var(--f-num);font-size:.95rem;padding-bottom:8px;text-align:right}
+@media (max-width:640px){.exp-row{grid-template-columns:1fr 1fr}.exp-row .nm{grid-column:1/-1;padding-bottom:0}}
+.exp-row label{display:grid;gap:4px;font-size:.78rem;color:var(--muted)}
+.exp-row input{font:inherit;font-family:var(--f-num);padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-width:0;width:100%}
+.mine{border:1px dashed var(--muted);border-radius:10px;padding:16px 18px;display:grid;gap:8px;background:var(--surface);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">AI 產業與存股知識地圖</a><nav aria-label="網站導覽"><a href="index.html">首頁</a><a href="compare.html">跨主題對照</a><a href="tracker.html">追蹤清單</a><a href="tools.html">試算工具</a><a href="glossary.html">名詞辭典</a><a href="companies.html">公司索引</a><a href="study.html">學習區</a></nav></header>
+<header class="hero">
+  <div class="eyebrow">存股基礎 · 第 1 個主題，共 6 個</div>
+  <h1>存股，<em>「股」比「存」</em>重要一百倍</h1>
+  <p class="lede">五條存股路線的差異、風險與適合對象，並提供台積電曝險與目標本金兩個試算。</p>
+  <div class="meta"><span>主題 <b>存股五路線</b></span><span>資料時點 <b class="num">2026/7/31</b></span></div>
+</header>
+<nav class="toc" aria-label="章節導覽"><div class="toc-scroll"><a href="#overview">總覽</a><a href="#essence">存股本質</a><a href="#r1">市值型 0050</a><a href="#r2">高股息三檔</a><a href="#r3">主動式 00981A</a><a href="#r4">存台積電</a><a href="#r5">存美股</a><a href="#exposure">曝險試算</a><a href="#view">市場判斷</a><a href="#crisis">大跌與缺錢</a><a href="#goal">目標試算</a><a href="study.html#saving">學習題</a></div></nav>
+<section id="overview">
+  <div class="sec-head">
+    <div class="eyebrow">總覽 · 五條存股路線</div>
+    <h2>主題總覽</h2>
+    <p>背景是 2026 年 7 月底的修正：加權指數今年高點 48,218，先跌破 42,000 來到 41,716，7/31 盤中一度下跌 2,000 點到 41,565；0050 盤中失守百元，國巨從 1,220 元跌到 560 元。投資人最常問的是：不想再頻繁進出，可以轉為存股嗎？</p>
+  </div>
+  <p class="thesis">核心論點：當然可以，但存錯方向比短線追高殺低更可怕。存到會長大的叫複利，存到不會長大的叫套牢，存到倒閉的叫災難。</p>
+  <div class="routes">
+    <a class="route" href="#r1"><span class="k">路線一</span><strong>市值型 ETF</strong><small>0050、006208。賺價差、自動汰弱留強，但台積電權重近六成</small></a>
+    <a class="route" href="#r2"><span class="k">路線二</span><strong>高股息 ETF</strong><small>0056、00878、00919。今年大幅升息，但配息要填息才算賺</small></a>
+    <a class="route" href="#r3"><span class="k">路線三</span><strong>主動式 ETF</strong><small>00981A。漲時更猛、跌時更兇，歷史還沒走完一輪多空</small></a>
+    <a class="route" href="#r4"><span class="k">路線四</span><strong>直接存個股</strong><small>台積電或自己看好的績優股，風險要自己全部承擔</small></a>
+    <a class="route" href="#r5"><span class="k">路線五</span><strong>存美股</strong><small>分散國家風險，但不是防空洞，稅與匯率要算進去</small></a>
+  </div>
+  <div class="card">
+    <span class="tag amb">你屬於哪一種情況？</span>
+    <ul>
+      <li>頻繁做短線，虧損加上手續費負擔沉重的人</li>
+      <li>長期持有後，帳上獲利轉為虧損的人</li>
+      <li>空手觀望，從 39,000 等到 48,000 都沒進場，現在 40,000 出頭又怕買在下跌途中的人</li>
+      <li>前段沒有參與，7 月才大舉低接，卻遇到持續下跌的人</li>
+    </ul>
+  </div>
+</section>
+<section id="essence">
+  <div class="sec-head">
+    <div class="eyebrow">模組 1 · 存股的本質</div>
+    <h2>買進一間會長大的公司，用時間換複利</h2>
+  </div>
+  <p class="analogy">種一棵酪梨樹，前幾年看不出變化；只要種對了、養活了，幾年後自己會結果。但不是每棵樹都會長大。</p>
+  <div class="ends">
+    <div><span class="tag go">會長大</span><strong>複利</strong><p>時間站在你這邊</p></div>
+    <div><span class="tag amb">不會長大</span><strong>套牢</strong><p>時間只是在消耗你</p></div>
+    <div><span class="tag risk">會倒閉</span><strong>災難</strong><p>紀律越好，賠得越多</p></div>
+  </div>
+  <p class="thesis">「存股」兩個字，「股」比「存」重要 100 倍。方法不對，紀律越好反而賠越多。</p>
+</section>
+<section id="r1">
+  <div class="sec-head">
+    <div class="eyebrow">模組 2 · 路線一</div>
+    <h2>市值型 ETF：0050 與 006208</h2>
+    <p>追蹤台灣 50 指數，也就是台股市值前 50 大的公司。</p>
+  </div>
+  <div class="g3">
+    <div class="card"><span class="tag nv">規模</span><div class="big">344 萬人<small> 投資人數新高</small></div><p>一拆四之後規模逼近 1.2 兆；平均每七個台灣人就有一人持有 0050。</p></div>
+    <div class="card"><span class="tag nv">資金流向</span><div class="big">126 億<small> 0050 六月定期定額</small></div><p>六月全體 ETF 定期定額扣款突破 300 億，0050 吃下約 40%。資金正在捨棄高股息、擁抱市值型。</p></div>
+    <div class="card"><span class="tag nv">定期定額戶數</span><div class="big">120 萬<small> 月增 11.1 萬戶</small></div><p>遙遙領先 0056（31.6 萬）與 00878（31.5 萬）。法人稱這股散戶紀律扣款的力量為「第四法人」，可與外資、投信、自營商並列。</p></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag go">最迷人的機制：自動汰弱留強</span>
+      <p>每季審核成分股。六月四進四出：</p>
+      <ul>
+        <li><b>新增：</b>南電、創意、貿聯-KY、臻鼎-KY，全是 AI 供應鏈</li>
+        <li><b>剔除：</b>康霈、中鋼、台塑、和泰車，清一色傳產</li>
+        <li>貿聯-KY 三月才被剔除，六月又重新納入</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag risk">要注意：分散程度可能不如預期</span>
+      <p>0050 裡台積電權重快要六成。存 0050，其實超過一大半是存台積電加 AI 供應鏈。省事，但集中度比你想像的高。</p>
+      <div class="stack" role="img" aria-label="0050 成分中台積電約占六成"><div style="width:60%;background:var(--navy)">台積電 近 6 成</div><div style="width:40%;background:var(--muted)">其他 49 檔</div></div>
+      <p>市值型賺的是價差不是股息，0050 殖利率大概只有 2%，不要拿去和高股息比。</p>
+      <p class="analogy">兩種不同的牛：有的牛長肉給你吃，有的牛給你擠奶喝牛奶，不能比較。</p>
+    </div>
+  </div>
+  <div class="card">
+    <span class="tag amb">進階做法：週刊報導的案例（60 歲投資人，持有上千張 0050）</span>
+    <ul>
+      <li>不採固定金額扣款，而是看<b>布林通道</b>加 <b>KD 指標</b>。</li>
+      <li>股價跌破布林下軌、KD 來到 20 以下鈍化甚至黃金交叉：每月扣款從 1 萬拉高到 3 萬、5 萬。</li>
+      <li>漲到布林上軌、KD 進入 80 以上：扣款降到 1,000 元甚至暫停（KD 80 以上通常稱為超買區）。</li>
+      <li>報導稱這個做法一年獲利約 40%，其觀點是成本越低，複利累積越快。</li>
+    </ul>
+    <p><b>兩派爭論：</b>有人認為做法太複雜，長期不一定勝過固定金額扣款。兩派各有道理，取決於個人性格。</p>
+  </div>
+</section>
+<section id="r2">
+  <div class="sec-head">
+    <div class="eyebrow">模組 3 · 路線二</div>
+    <h2>高股息 ETF：0056、00878、00919</h2>
+    <p>三檔今年配息全部大幅升息。但殖利率排名不等於值不值得存的排名，要看的是選股邏輯與配息體質。</p>
+  </div>
+  <div class="chart" role="img" aria-label="三檔高股息 ETF 單次配息升息前後比較">
+    <h3>單次配息金額（元）：升息前 → 升息後</h3>
+    <div class="legend"><span><i style="background:var(--muted)"></i>升息前</span><span><i style="background:var(--accent)"></i>升息後</span></div>
+    <div class="mini">
+      <div class="r"><span>0056</span><div class="t"><div class="f" style="width:64.1%;background:var(--muted)">0.866</div></div></div>
+      <div class="r"><span></span><div class="t"><div class="f" style="width:100%;background:var(--accent)">1.35　+55%</div></div></div>
+      <div class="r"><span>00878</span><div class="t"><div class="f" style="width:29.6%;background:var(--muted)">0.40</div></div></div>
+      <div class="r"><span></span><div class="t"><div class="f" style="width:48.9%;background:var(--accent)">0.66　+65%</div></div></div>
+      <div class="r"><span>00919</span><div class="t"><div class="f" style="width:40%;background:var(--muted)">0.54</div></div></div>
+      <div class="r"><span></span><div class="t"><div class="f" style="width:74.1%;background:var(--accent)">1.00　+85%</div></div></div>
+    </div>
+    <p class="note">換算成每張：0056 多領 484 元；00878 多領 260 元；00919 多領 460 元。</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>ETF</th><th>年化殖利率</th><th>選股邏輯與歷史</th><th>適合誰</th></tr></thead>
+    <tbody>
+      <tr><td>0056<br><small>元大高股息</small></td><td class="num">10%</td><td>2007 年掛牌，資歷最老。早年有兩年未配息的紀錄，2009 年起連續 16 年不間斷。選股依據「未來一年預測殖利率」，能提前布局 AI 成長股，但也有預測失準的風險</td><td>風險承受度高、關注 AI 趨勢</td></tr>
+      <tr><td>00878<br><small>國泰永續高股息</small></td><td class="num">8%</td><td>選股公式：0.25×最近一年殖利率＋0.75×最近三年平均殖利率，故意壓低最近一年權重，避免抓到一次性衝高的個股，這是其配息穩定的計算依據。殖利率為三檔最低，但長期被視為最穩健</td><td>追求穩定、不常看盤</td></tr>
+      <tr><td>00919<br><small>群益台灣精選高息</small></td><td class="num">13.6%</td><td>三檔中波動最大。2025 年年終配息從 0.72 元砍到 0.54 元，回升至 1 元，填息只花三個交易日。高殖利率是先調降再回升的結果，漲得快，未來也可能跌得快</td><td>在意每季現金流、接近退休；需能承受較大波動</td></tr>
+    </tbody>
+  </table></div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag nv">00878：總報酬率比配息更能反映全貌</span>
+      <div class="mini" role="img" aria-label="00878 總報酬率：2023 年 42.49%、2024 年 10.96%、2025 年 5.86%、2026 年至今 55%">
+        <div class="r"><span>2023</span><div class="t"><div class="f" style="width:77.3%;background:var(--navy)">42.49%</div></div></div>
+        <div class="r"><span>2024</span><div class="t"><div class="f" style="width:19.9%;background:var(--navy)">10.96%</div></div></div>
+        <div class="r"><span>2025</span><div class="t"><div class="f" style="width:10.7%;background:var(--navy)">5.86%</div></div></div>
+        <div class="r"><span>2026 至今</span><div class="t"><div class="f" style="width:100%;background:var(--navy)">55%</div></div></div>
+      </div>
+      <p>只看配息金額，看不到全貌。</p>
+    </div>
+    <div class="card">
+      <span class="tag nv">配息從哪裡來（00878）</span>
+      <ul>
+        <li>可配息部位中，收益平準金只占 0.86 元，資本損益平準金高達 16.96 元：配息絕大多數來自已實現的價差。</li>
+        <li>配息來源代碼：<b>54C</b> 境內股利所得、<b>76W</b> 財產交易所得，再加上少量收益平準金。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <strong>高股息的四個提醒</strong>
+    <p>一、這波升息是去年多頭的獲利兌現：配息公式算的是過去一年成分股表現，不要看單季增幅八成就以為明年會繼續漲。</p>
+    <p>二、殖利率排名不等於值不值得存的排名。</p>
+    <p>三、配息來自資產本身，填息後才算真正獲利。</p>
+    <p>四、單筆配息超過 2 萬元，要扣二代健保補充保費。</p>
+  </div>
+</section>
+<section id="r3">
+  <div class="sec-head">
+    <div class="eyebrow">模組 4 · 路線三</div>
+    <h2>主動式 ETF：00981A</h2>
+    <p>主動式 ETF 的規模龍頭，規模達 1,800 億，年初到 7 月一度報酬 62%。</p>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag nv">核心邏輯</span>
+      <ul>
+        <li>大型、創新、成長；鎖定市值前 300 大企業</li>
+        <li>前十大成分股占 64.39%，第一大持股是台積電</li>
+        <li>和 0050 一樣，仍重壓權值股</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag risk">三個提醒</span>
+      <ul>
+        <li>費用率比被動式高</li>
+        <li>主動是雙向的：漲時可能勝過大盤，跌時也可能比大盤深</li>
+        <li>歷史不長，還沒經歷完整的空頭和多頭；目前的亮眼成績都來自多頭段</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <span class="tag amb">開始接受下跌行情的檢驗</span>
+    <p>這波修正中，主動雙王 00981A、00403A 績效雙雙轉負。有投資人因此改存台積電權重高達 42% 的「凱基台灣 TOP50」，理由是成分股更分散、又以台積電為核心持股。另有提醒：主動式賺得較多不代表跌得較少，無法承受波動者應回到被動式。</p>
+    <p><b>主題式主動 ETF</b>（例如鎖定太空或生技）更像重壓單一賽道，波動通常很大，適合當衛星，不適合當核心。不宜讓尚未經歷完整多空的主題基金成為核心配置。</p>
+    <p class="analogy">路遙知馬力，日久見人心。這種歷史太短的商品，考驗永遠在你買了以後才開始。</p>
+  </div>
+</section>
+<section id="r4">
+  <div class="sec-head">
+    <div class="eyebrow">模組 5 · 路線四</div>
+    <h2>直接存台積電，或自己看好的績優股</h2>
+  </div>
+  <div class="g3">
+    <div class="card"><span class="tag go">財報無可挑剔</span><div class="big">27.25 元<small> Q2 EPS</small></div><p>第二季營收 1.27 兆、年增 36%；毛利率 67.7% 創新高；資本支出上修到 600 億美元；股東人數突破 300 萬。</p></div>
+    <div class="card"><span class="tag risk">股價卻在跌</span><div class="big">跌破 2,330<small> 剛好是它的代號</small></div><p>法說會後一路下跌。零股成交量達 2,000 萬股歷史新高，散戶持續逢低承接。</p></div>
+    <div class="card"><span class="tag nv">當時判斷</span><div class="big">估值情緒<small> 不是公司壞掉</small></div><p>利多出盡，加上 AI 資本支出的焦慮。業界有句話：台積電不是買不買的問題，是買多少的問題。</p></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag risk">存單一個股的代價</span>
+      <ul>
+        <li>要自行承擔單一公司的全部風險。</li>
+        <li>如果你已經有 0050 或 00981A，台積電曝險其實更高，可用下方試算確認。</li>
+        <li>單一個股只該是核心資產的一部分，不宜全數押注。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag go">實務做法：零股＋定期定額</span>
+      <p>每月 3,000–5,000 元就能參與，把「要不要買」外包給系統。同樣方法也適用其他股票，差別只在賺成長還是賺穩定：</p>
+      <ul>
+        <li><b>賺成長：</b>聯發科、鴻海、緯創</li>
+        <li><b>賺穩定領息：</b>中華電信、兆豐金、玉山金</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="r5">
+  <div class="sec-head">
+    <div class="eyebrow">模組 6 · 路線五</div>
+    <h2>存美股：一塊配置拼圖，不是逃難路線</h2>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag go">邏輯</span>
+      <p>台股是單一國家，加上電子業集中度超高。存美股大盤，分散的是國家風險。</p>
+      <span class="tag risk">但不是防空洞</span>
+      <p>往前一週看那斯達克和費半，同樣承壓。AI 資本支出是全球性的，避不開 AI 回檔，分散的是台海風險。</p>
+    </div>
+    <div class="card">
+      <span class="tag nv">工具面的重點</span>
+      <ul>
+        <li><b>複委託：</b>方便，但稍微貴一點。</li>
+        <li><b>海外券商：</b>便宜，但要自己處理匯款，還有遺產的問題。</li>
+        <li><b>股息稅：</b>美股股息預扣三成稅，天生適合賺價差的大盤型商品，不要拿去存高股息。台美租稅協定正在美國國會推進，未來有機會降到 15%。</li>
+        <li><b>匯率：</b>台幣升值的年份，股票賺錢、換回台幣卻縮水。</li>
+        <li><b>替代方案：</b>不想開海外帳戶，可買台股掛牌的海外 ETF，門檻更低。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="exposure">
+  <div class="sec-head">
+    <div class="eyebrow">互動試算</div>
+    <h2>你的台積電曝險，到底有多少？</h2>
+    <p>同時持有 0050、其他 ETF 和台積電個股，曝險會疊加。預設權重為 2026/7/31 的整理值（0050 近六成、凱基台灣 TOP50 約 42%）；ETF 權重每月會變動，實際請以各 ETF 最新月報為準。00981A 的台積電權重可自行查詢後填入「其他」列。</p>
+  </div>
+  <div class="calc" id="expcalc">
+    <div class="exp-row"><div class="nm">0050 / 006208</div><label for="e1a">投入金額（元）<input id="e1a" type="number" min="0" step="1000" value="100000"></label><label for="e1w">台積電權重 %<input id="e1w" type="number" min="0" max="100" step="1" value="60"></label><div class="res" id="e1r"></div></div>
+    <div class="exp-row"><div class="nm">凱基台灣 TOP50</div><label for="e2a">投入金額（元）<input id="e2a" type="number" min="0" step="1000" value="0"></label><label for="e2w">台積電權重 %<input id="e2w" type="number" min="0" max="100" step="1" value="42"></label><div class="res" id="e2r"></div></div>
+    <div class="exp-row"><div class="nm">台積電個股</div><label for="e3a">投入金額（元）<input id="e3a" type="number" min="0" step="1000" value="50000"></label><label for="e3w">台積電權重 %<input id="e3w" type="number" min="0" max="100" step="1" value="100"></label><div class="res" id="e3r"></div></div>
+    <div class="exp-row"><div class="nm">其他（例如 00981A）</div><label for="e4a">投入金額（元）<input id="e4a" type="number" min="0" step="1000" value="50000"></label><label for="e4w">台積電權重 %<input id="e4w" type="number" min="0" max="100" step="1" value="0"></label><div class="res" id="e4r"></div></div>
+    <div class="out"><div class="big" id="expPct">—</div><p id="expTxt"></p></div>
+    <p class="eyebrow">以上金額為示範用的範例數字，請換成自己的部位。</p>
+  </div>
+</section>
+<section id="view">
+  <div class="sec-head">
+    <div class="eyebrow">模組 7 · 當時的市場判斷（7/31）</div>
+    <h2>趨勢沒有變壞，壞的是市場的耐心</h2>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag nv">由上而下：總經面</span>
+      <ul>
+        <li>AI 資本支出還在上修，趨勢沒有變壞。</li>
+        <li>油價之前逼近 100 美元，這幾天又跌回 80 附近。</li>
+        <li>聯準會和通膨數據還在前面等著。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag nv">技術面：生命線 41,909</span>
+      <ul>
+        <li>高點 48,000，這週跌破 42,000，盤中已跌破生命線。收盤能否站回是多空關鍵。</li>
+        <li><b>大量跌破又很快站回：</b>算中期修正，站回後可能是進貨時間。</li>
+        <li><b>帶量實質跌破又站不回：</b>要特別小心，波浪可能轉空。分批間距拉得更開、保留更多資金、速度放慢。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="card rule"><span class="n">1</span><div><h3>分批</h3><p>金字塔式買法，越跌買越多。</p></div></div>
+    <div class="card rule"><span class="n">2</span><div><h3>紀律</h3><p>定期定額最怕的是停扣。</p></div></div>
+    <div class="card rule"><span class="n">3</span><div><h3>配置</h3><p>核心加衛星：市值型當核心，其他當衛星。</p></div></div>
+  </div>
+  <p class="thesis">存股族的優勢從來不是買在最低點，而是別人恐懼的時候，你還持續保有紀律。</p>
+</section>
+<section id="crisis">
+  <div class="sec-head">
+    <div class="eyebrow">模組 8 · 存股路上的兩大事件</div>
+    <h2>大跌與缺錢：上班族和退休族答案不一樣</h2>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>情境</th><th>上班族</th><th>退休族</th></tr></thead>
+    <tbody>
+      <tr><td>大跌時</td><td>薪水是逆週期的資金來源，越跌買到越多股數。不看短期報價，維持扣款</td><td>沒有薪水，越跌越賣會出現「報酬順序風險」，本金傷得比帳面更重。用<b>水桶策略</b>：預留兩三年生活費放在低波動的地方，大跌時先動用這筆預備金，避免被迫賣在低點</td></tr>
+      <tr><td>缺錢時</td><td>先蓋一層 3–6 個月的緩衝層，和股票分開放。真的要動用，優先賣分散風險的部位</td><td>大跌時盡量不加碼提領。把提領想成調水龍頭的流量，而不是需要多少就轉多少</td></tr>
+    </tbody>
+  </table></div>
+  <p class="analogy">帳面紅字不是敵人，恐慌殺出才是敵人。</p>
+  <p class="thesis">核心觀念只有一個：讓時間去消化風險，不要讓情緒去消化風險。</p>
+</section>
+<section id="goal">
+  <div class="sec-head">
+    <div class="eyebrow">模組 9 · 實際做法</div>
+    <h2>手上有一筆錢，或想存到每月十萬被動收入</h2>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="tag amb">一筆錢要不要一次買？</span>
+      <p>不建議。大盤還在多空拉鋸，切 4–6 批分批買進。一次 All In，賭的是運氣而不是紀律。</p>
+    </div>
+    <div class="card">
+      <span class="tag amb">每月十萬被動收入要多少本金？</span>
+      <p>先抓保守的數字。用 5–6% 的長期平均殖利率回推：每年 120 萬 ÷ 6% ＝ 2,000 萬；÷ 5% ＝ 2,400 萬。若每月從薪水擠出 2–3 萬定期定額、年化報酬約 7%，大概 25 年能滾到這個規模。</p>
+    </div>
+  </div>
+  <div class="calc" id="goalcalc">
+    <h3>試算：目標本金與定期定額累積</h3>
+    <div class="fields">
+      <label for="gIncome">目標每月被動收入（元）<input id="gIncome" type="number" min="0" step="1000" value="100000"></label>
+      <label for="gYield">假設殖利率（%）<input id="gYield" type="number" min="0.5" max="20" step="0.5" value="6"></label>
+      <label for="gMonthly">每月定期定額（元）<input id="gMonthly" type="number" min="0" step="1000" value="30000"></label>
+      <label for="gReturn">假設年化報酬率（%）<input id="gReturn" type="number" min="0" max="20" step="0.5" value="7"></label>
+      <label for="gYears">投入年數<input id="gYears" type="number" min="1" max="60" step="1" value="25"></label>
+    </div>
+    <div class="out"><div><span class="eyebrow">需要本金</span><div class="big" id="gNeed">—</div></div><div><span class="eyebrow">屆時累積</span><div class="big" id="gHave">—</div></div><p id="gMsg"></p></div>
+    <p class="eyebrow">試算為簡化模型：以每月複利計算，未計入稅費、通膨、費用率與報酬波動，僅供理解複利概念，不代表實際投資結果。依文中條件驗算：每月 3 萬、7%、25 年約可累積 2,430 萬；每月 2 萬約 1,620 萬，需要更久。</p>
+  </div>
+  <div class="card">
+    <span class="tag nv">常見爭論：複利能帶來「階級躍遷」嗎？</span>
+    <p>有人說單靠 0050 年化 7–8% 很難翻身，所以才有人去研究槓桿型商品。本主題的看法：複利帶來的不是一夜致富，而是 20 年後的財務底氣，這需要時間累積。</p>
+  </div>
+  <div class="callout">
+    <strong>補充：00919 經理人的觀點</strong>
+    <p>經理人謝明志公開表示，AI 供應鏈營收獲利持續上修，操作上建議汰弱留強、重質不重量；台股高股息型 ETF 的成分股波動相對可控，適合逢低分批布局。</p>
+  </div>
+</section>
+<div class="next-steps">
+  <a href="study.html#saving"><small>檢查自己學會了沒</small><strong>本主題學習題</strong></a>
+  <a href="glossary.html#saving"><small>看不懂的詞都在這裡</small><strong>本主題名詞辭典</strong></a>
+  <a href="companies.html#saving"><small>查本主題提到的標的</small><strong>本主題公司索引</strong></a>
+</div>
+<div class="pager"><a href="index.html">← 回到首頁</a><a href="capex.html">AI 資本支出 →</a></div>
+<footer>
+  <p>內容為各主題標示日期當下的產業觀察整理，數據未另行查證，日後可能已有變動；提及之公司與商品不構成任何投資建議，請自行查證並判斷。</p>
+</footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

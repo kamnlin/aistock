@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<title>試算工具｜AI 產業與存股知識地圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.mini{display:grid;gap:8px}
+.mini .r{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;font-size:.85rem}
+.mini .t{height:24px;background:var(--bg);border-radius:3px}
+.mini .f{height:100%;border-radius:3px;display:flex;align-items:center;padding:0 8px;font-family:var(--f-num);font-size:.8rem;font-weight:600;color:var(--surface);white-space:nowrap;min-width:fit-content}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.routes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.routes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.routes{grid-template-columns:1fr}}
+.route{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:6px;align-content:start;text-decoration:none;color:inherit}
+.route:hover{border-color:var(--accent)}
+.route .k{font-family:var(--f-num);font-size:.75rem;color:var(--accent)}
+.route strong{font-family:var(--f-display);font-size:1.05rem}
+.route small{font-size:.82rem;color:var(--muted);line-height:1.55}
+.stack{display:flex;height:34px;border-radius:4px;overflow:hidden}
+.stack div{display:flex;align-items:center;padding:0 10px;font-size:.82rem;font-weight:500;color:var(--surface);white-space:nowrap}
+.ends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.ends > div{padding:16px;border-right:1px solid var(--line);display:grid;gap:4px}
+.ends > div:last-child{border-right:0}
+.ends strong{font-family:var(--f-display);font-size:1.2rem}
+@media (max-width:640px){.ends{grid-template-columns:1fr}.ends > div{border-right:0;border-bottom:1px solid var(--line)}.ends > div:last-child{border-bottom:0}}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:16px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.fields{grid-template-columns:1fr}}
+.fields label{display:grid;gap:4px;font-size:.82rem;color:var(--muted)}
+.fields input{font:inherit;font-family:var(--f-num);font-size:1rem;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-width:0;width:100%}
+.out{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
+.out .big{color:var(--accent)}
+.out p{font-size:.88rem;color:var(--muted)}
+.exp-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}
+.exp-row .nm{font-size:.9rem;font-weight:500;padding-bottom:8px}
+.exp-row .res{font-family:var(--f-num);font-size:.95rem;padding-bottom:8px;text-align:right}
+@media (max-width:640px){.exp-row{grid-template-columns:1fr 1fr}.exp-row .nm{grid-column:1/-1;padding-bottom:0}}
+.exp-row label{display:grid;gap:4px;font-size:.78rem;color:var(--muted)}
+.exp-row input{font:inherit;font-family:var(--f-num);padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-width:0;width:100%}
+.mine{border:1px dashed var(--muted);border-radius:10px;padding:16px 18px;display:grid;gap:8px;background:var(--surface);font-size:.9rem}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button{font:inherit;font-size:.8rem;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.presets button:hover{border-color:var(--accent)}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">AI 產業與存股知識地圖</a><nav aria-label="網站導覽"><a href="index.html">首頁</a><a href="compare.html">跨主題對照</a><a href="tracker.html">追蹤清單</a><a href="tools.html" aria-current="page">試算工具</a><a href="glossary.html">名詞辭典</a><a href="companies.html">公司索引</a><a href="study.html">學習區</a></nav></header>
+<header class="hero"><div class="eyebrow">試算工具</div><h1>親手算一次，<em>數字才會變成自己的</em></h1><p class="lede">三個簡化模型，分別來自存股與 AI 電源主題。金額與假設都可以改；結果僅供理解概念，不代表實際投資結果。</p></header>
+<nav class="toc" aria-label="章節導覽"><div class="toc-scroll"><a href="#exposure">台積電曝險</a><a href="#goal">目標本金</a><a href="#power">電流試算</a></div></nav>
+<section id="exposure">
+  <div class="sec-head">
+    <div class="eyebrow">互動試算</div>
+    <h2>你的台積電曝險，到底有多少？</h2>
+    <p>同時持有 0050、其他 ETF 和台積電個股，曝險會疊加。預設權重為 2026/7/31 的整理值（0050 近六成、凱基台灣 TOP50 約 42%）；ETF 權重每月會變動，實際請以各 ETF 最新月報為準。00981A 的台積電權重可自行查詢後填入「其他」列。</p>
+  </div>
+  <div class="calc" id="expcalc">
+    <div class="exp-row"><div class="nm">0050 / 006208</div><label for="e1a">投入金額（元）<input id="e1a" type="number" min="0" step="1000" value="100000"></label><label for="e1w">台積電權重 %<input id="e1w" type="number" min="0" max="100" step="1" value="60"></label><div class="res" id="e1r"></div></div>
+    <div class="exp-row"><div class="nm">凱基台灣 TOP50</div><label for="e2a">投入金額（元）<input id="e2a" type="number" min="0" step="1000" value="0"></label><label for="e2w">台積電權重 %<input id="e2w" type="number" min="0" max="100" step="1" value="42"></label><div class="res" id="e2r"></div></div>
+    <div class="exp-row"><div class="nm">台積電個股</div><label for="e3a">投入金額（元）<input id="e3a" type="number" min="0" step="1000" value="50000"></label><label for="e3w">台積電權重 %<input id="e3w" type="number" min="0" max="100" step="1" value="100"></label><div class="res" id="e3r"></div></div>
+    <div class="exp-row"><div class="nm">其他（例如 00981A）</div><label for="e4a">投入金額（元）<input id="e4a" type="number" min="0" step="1000" value="50000"></label><label for="e4w">台積電權重 %<input id="e4w" type="number" min="0" max="100" step="1" value="0"></label><div class="res" id="e4r"></div></div>
+    <div class="out"><div class="big" id="expPct">—</div><p id="expTxt"></p></div>
+    <p class="eyebrow">以上金額為示範用的範例數字，請換成自己的部位。</p>
+  </div>
+</section>
+<section id="goal"><div class="sec-head"><div class="eyebrow">互動試算</div><h2>目標本金與定期定額累積</h2><p>觀念說明見<a href="saving.html#goal">存股五路線</a>。</p></div><div class="calc" id="goalcalc">
+    <h3>試算：目標本金與定期定額累積</h3>
+    <div class="fields">
+      <label for="gIncome">目標每月被動收入（元）<input id="gIncome" type="number" min="0" step="1000" value="100000"></label>
+      <label for="gYield">假設殖利率（%）<input id="gYield" type="number" min="0.5" max="20" step="0.5" value="6"></label>
+      <label for="gMonthly">每月定期定額（元）<input id="gMonthly" type="number" min="0" step="1000" value="30000"></label>
+      <label for="gReturn">假設年化報酬率（%）<input id="gReturn" type="number" min="0" max="20" step="0.5" value="7"></label>
+      <label for="gYears">投入年數<input id="gYears" type="number" min="1" max="60" step="1" value="25"></label>
+    </div>
+    <div class="out"><div><span class="eyebrow">需要本金</span><div class="big" id="gNeed">—</div></div><div><span class="eyebrow">屆時累積</span><div class="big" id="gHave">—</div></div><p id="gMsg"></p></div>
+    <p class="eyebrow">試算為簡化模型：以每月複利計算，未計入稅費、通膨、費用率與報酬波動，僅供理解複利概念，不代表實際投資結果。依文中條件驗算：每月 3 萬、7%、25 年約可累積 2,430 萬；每月 2 萬約 1,620 萬，需要更久。</p>
+  </div>
+  </section>
+<section id="power">
+  <div class="sec-head">
+    <div class="eyebrow">互動試算</div>
+    <h2>自己算算看：電壓、電流與發熱</h2>
+    <p>輸入機櫃功率和送電電壓，看看需要多少電流，以及發熱是 800V 的幾倍。可以先猜，再看結果。</p>
+  </div>
+  <div class="calc">
+    <div class="presets" aria-label="快速帶入">
+      <button type="button" data-kw="45">Hopper 45 kW</button>
+      <button type="button" data-kw="140">GB300 140 kW</button>
+      <button type="button" data-kw="227">Vera Rubin 227 kW</button>
+      <button type="button" data-kw="250">範例 250 kW</button>
+      <button type="button" data-kw="1000">Feynman 1,000 kW</button>
+    </div>
+    <div class="fields">
+      <label for="pkw">機櫃功率（kW）<input id="pkw" type="number" min="1" step="1" value="250"></label>
+      <label for="pv">送電電壓（V）<input id="pv" type="number" min="1" step="1" value="50"></label>
+    </div>
+    <div class="out">
+      <div><span class="eyebrow">需要電流</span><div class="big" id="pI">—</div></div>
+      <div><span class="eyebrow">800V 時的電流</span><div class="big" id="pI8" style="color:var(--go)">—</div></div>
+      <div><span class="eyebrow">發熱是 800V 的</span><div class="big" id="pH">—</div></div>
+    </div>
+    <p class="eyebrow">簡化模型：電流＝功率÷電壓；在同一條線路電阻下，發熱與電流平方成正比。實際系統還有轉換效率等因素。</p>
+  </div>
+</section>
+<footer>
+  <p>內容為各主題標示日期當下的產業觀察整理，數據未另行查證，日後可能已有變動；提及之公司與商品不構成任何投資建議，請自行查證並判斷。</p>
+</footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>
